@@ -1,0 +1,2152 @@
+<title>The Dream Machine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ============================================================
+   THE DREAM MACHINE — design system
+   Black / orange / white, angular & italic, built off the logo.
+   ============================================================ */
+
+:root {
+  --ink: #14161a;
+  --ink-2: #1b1f26;
+  --paper: #ffffff;
+  --mist: #f4f4f6;
+  --line: #e7e7ea;
+  --muted: #5c6068;
+  --orange: #f2521b;
+  --orange-deep: #d8430f;
+  --orange-soft: #fff1ea;
+  --wa-green: #00a884;
+  --wa-bg: #0b141a;
+  --wa-panel: #1f2c33;
+  --wa-text: #e9edef;
+  --font-body: 'Archivo', 'Segoe UI', system-ui, Arial, sans-serif;
+  --font-display: 'Archivo Black', 'Arial Black', 'Segoe UI', sans-serif;
+  --shadow-lg: 0 30px 60px rgba(20, 22, 26, 0.14);
+  --logo-bg: #fff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 16px;
+  line-height: 1.55;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+select, input { font: inherit; color: inherit; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- type ---------- */
+.display {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+}
+.kicker {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 0.72rem;
+  color: var(--orange);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.kicker::before { content: ''; width: 34px; height: 3px; background: var(--orange); transform: skewX(-30deg); }
+.hl { position: relative; color: var(--orange); }
+.hl::after {
+  content: '';
+  position: absolute;
+  left: -1%;
+  bottom: 0.14em;
+  width: 102%;
+  height: 0.09em;
+  background: var(--ink);
+  transform: skewX(-32deg);
+}
+.sub { color: var(--muted); font-size: 1.08rem; max-width: 56ch; }
+.slogan { font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: 0.02em; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--ink);
+  color: #fff;
+  border: 0;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 0.9rem;
+  padding: 1rem 1.6rem;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.btn:hover { background: var(--orange); transform: translateY(-1px); }
+.btn.orange { background: var(--orange); }
+.btn.orange:hover { background: var(--ink); }
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.btn.ghost:hover { background: var(--ink); color: #fff; transform: none; }
+
+/* thick chevron arrows, sized by the surrounding font */
+.arw, .arw-l {
+  display: inline-block;
+  width: 0.48em;
+  height: 0.48em;
+  border-top: 0.17em solid currentColor;
+  border-right: 0.17em solid currentColor;
+  transform: rotate(45deg);
+  margin-left: 0.45em;
+  margin-top: -0.08em;
+  vertical-align: middle;
+}
+.arw-l { transform: rotate(-135deg); margin-left: 0; margin-right: 0.45em; }
+
+/* ---------- brand / logo ---------- */
+.dm-mark { color: var(--ink); }
+.brand { display: inline-flex; align-items: center; gap: 0.65rem; }
+.brand .dm-mark { width: 40px; height: 40px; }
+.brand-txt { display: flex; flex-direction: column; line-height: 1; text-transform: uppercase; }
+.brand-txt small { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 800; font-size: 0.5rem; letter-spacing: 0.3em; }
+.brand-txt small i { width: 14px; height: 2px; background: var(--orange); }
+.brand-txt b { font-family: var(--font-display); font-style: italic; font-size: 1.06rem; letter-spacing: -0.01em; }
+.brand-txt em { font-style: normal; font-weight: 600; font-size: 0.52rem; letter-spacing: 0.5em; }
+
+.lockup { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-transform: uppercase; }
+.lockup .dm-mark { width: 200px; height: 200px; margin-bottom: 0.6rem; }
+.lk-the { display: flex; align-items: center; gap: 0.7rem; font-weight: 800; font-size: 1rem; letter-spacing: 0.34em; text-indent: 0.34em; }
+.lk-the i { width: 44px; height: 4px; background: var(--orange); }
+.lk-dream { font-family: var(--font-display); font-style: italic; font-size: 3.4rem; letter-spacing: -0.02em; line-height: 1; }
+.lk-machine { font-weight: 600; font-size: 1.15rem; letter-spacing: 0.52em; text-indent: 0.52em; }
+
+/* ---------- topbar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar .wrap { display: flex; align-items: center; gap: 2rem; height: 68px; }
+.topnav { display: flex; gap: 1.6rem; margin-left: auto; align-items: center; }
+.topnav a { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.82; }
+.topnav a:hover { color: var(--orange); opacity: 1; }
+.topnav .btn { padding: 0.6rem 1.1rem; font-size: 0.78rem; }
+.nav-tag { font-size: 0.5rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink); color: #fff; padding: 0.12rem 0.32rem; margin-left: 0.35rem; vertical-align: super; }
+.nav-tag.live { background: var(--orange); }
+.topnav a:hover .nav-tag { background: var(--orange); }
+
+/* ---------- hero ---------- */
+.hero { padding: 4.5rem 0 3.5rem; position: relative; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 3rem; align-items: center; }
+.hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.4rem); margin: 1.1rem 0 1.2rem; }
+.hero .sub { margin-bottom: 1rem; }
+.hero .slogan { color: var(--orange); margin-bottom: 2rem; }
+.lockup-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  padding: 3rem 2.5rem 2.6rem;
+  transform: rotate(3deg);
+  justify-self: center;
+}
+
+/* ---------- sport tiles ---------- */
+.sports { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 2.2rem 0 1.2rem; }
+.tile {
+  position: relative;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  padding: 0.9rem 0.5rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease, transform 0.12s ease;
+  text-align: center;
+}
+.tile input { position: absolute; opacity: 0; pointer-events: none; }
+.tile .ico { font-size: 1.7rem; line-height: 1; }
+.tile .nm { font-weight: 800; text-transform: uppercase; font-size: 0.74rem; letter-spacing: 0.06em; }
+.tile .tag { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.tile:hover { border-color: var(--ink); transform: translateY(-2px); }
+.tile:has(input:checked) { border-color: var(--orange); background: var(--orange-soft); }
+.tile:has(input:checked) .tag.live { color: var(--orange); }
+.tag.live { color: var(--orange); }
+
+/* ---------- search card ---------- */
+.search-card {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  padding: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+  box-shadow: 8px 8px 0 var(--orange);
+}
+.field label {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+.field select {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  background: var(--mist);
+  padding: 0.7rem 0.6rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.field select:focus { outline: 2px solid var(--orange); }
+.search-foot { margin-top: 0.9rem; font-size: 0.92rem; color: var(--muted); }
+.search-foot a { color: var(--orange); font-weight: 800; }
+.search-foot a:hover { text-decoration: underline; }
+
+/* ---------- ticker ---------- */
+.ticker { background: var(--ink); color: #fff; overflow: hidden; position: relative; }
+.ticker-label {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  display: flex; align-items: center;
+  background: var(--orange);
+  padding: 0 1.1rem;
+  font-weight: 800;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  z-index: 2;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+.ticker-track {
+  display: inline-flex;
+  gap: 3rem;
+  white-space: nowrap;
+  padding: 0.85rem 0;
+  animation: tick 38s linear infinite;
+  will-change: transform;
+}
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.tick-item { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.tick-item .score { background: var(--orange); color: #fff; font-weight: 800; padding: 0.1rem 0.5rem; font-size: 0.8rem; clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); }
+.tick-item .score.mid { background: #3a3f47; }
+.tick-item .up { color: #57d98a; font-size: 0.72rem; }
+.tick-item .down { color: #ff8d68; font-size: 0.72rem; }
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- sections ---------- */
+section.pad { padding: 4.5rem 0; }
+.sec-head { margin-bottom: 2.4rem; }
+.sec-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin-top: 0.9rem; }
+.sec-head .sub { margin-top: 0.7rem; }
+
+/* entry mode cards */
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.mode {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 1.8rem 1.6rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.mode:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--ink); }
+.mode .step { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; color: var(--orange); font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; }
+.step-ico { font-style: normal; font-size: 1.25rem; line-height: 1; letter-spacing: 0; }
+.mode h3 { font-family: var(--font-display); font-style: italic; text-transform: uppercase; font-size: 1.3rem; letter-spacing: -0.01em; }
+.mode p { color: var(--muted); font-size: 0.95rem; flex: 1; }
+.mode .go { font-weight: 800; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--ink); }
+.mode:hover .go { color: var(--orange); }
+.mode .ex {
+  background: var(--mist);
+  border-left: 3px solid var(--orange);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+/* how it works / dream score */
+.how { background: var(--mist); }
+.how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 2.6rem; }
+.how-card { background: var(--paper); border: 1px solid var(--line); padding: 1.6rem; }
+.how-card .num { font-family: var(--font-display); font-style: italic; font-size: 2rem; color: var(--orange); }
+.how-card h3 { text-transform: uppercase; font-size: 1.02rem; letter-spacing: 0.04em; margin: 0.5rem 0 0.4rem; }
+.how-card p { color: var(--muted); font-size: 0.92rem; }
+
+.score-panel {
+  background: var(--ink);
+  color: #fff;
+  padding: 2.2rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+.score-big { text-align: center; }
+.score-big .n { font-family: var(--font-display); font-style: italic; font-size: 4.4rem; line-height: 1; color: var(--orange); }
+.score-big .d { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.7; margin-top: 0.4rem; }
+.score-rows { display: flex; flex-direction: column; gap: 0.7rem; }
+.score-row { display: grid; grid-template-columns: 110px 1fr 34px; gap: 1rem; align-items: center; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.score-row .bar { height: 8px; background: #2a2f38; }
+.score-row .bar i { display: block; height: 100%; background: var(--orange); }
+.score-row .v { text-align: right; font-weight: 800; }
+.score-note { grid-column: 1 / -1; font-size: 0.85rem; opacity: 0.75; border-top: 1px solid #2a2f38; padding-top: 1rem; }
+
+/* ---------- whatsapp band ---------- */
+.wa-band { background: var(--ink); color: #fff; --logo-bg: var(--ink); }
+.wa-band .wrap { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3.5rem; align-items: center; }
+.wa-band .kicker { color: var(--wa-green); }
+.wa-band .kicker::before { background: var(--wa-green); }
+.wa-band h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin: 1rem 0 1.2rem; }
+.wa-band .sub { color: #aab0b8; }
+.wa-list { list-style: none; margin: 1.6rem 0 2rem; display: flex; flex-direction: column; gap: 0.85rem; }
+.wa-list li { display: flex; gap: 0.8rem; align-items: baseline; font-size: 0.97rem; }
+.wa-list li b { color: var(--orange); }
+.wa-list li::before { content: '▸'; color: var(--wa-green); font-weight: 800; }
+.wa-consent { font-size: 0.8rem; color: #848b94; border-left: 3px solid var(--wa-green); padding-left: 0.9rem; margin-bottom: 2rem; max-width: 46ch; }
+
+.phone {
+  width: 330px;
+  background: #000;
+  border-radius: 40px;
+  padding: 12px;
+  box-shadow: var(--shadow-lg), 0 0 0 1px #2a3942;
+  justify-self: center;
+  transform: rotate(-2deg);
+}
+.phone-screen { background: var(--wa-bg); border-radius: 30px; overflow: hidden; }
+.wa-head { background: var(--wa-panel); display: flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1rem; }
+.wa-ava {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-style: italic; font-size: 0.85rem; color: #fff;
+  flex-shrink: 0;
+}
+.wa-head .who { line-height: 1.2; }
+.wa-head .who b { font-size: 0.92rem; color: var(--wa-text); display: block; }
+.wa-head .who span { font-size: 0.72rem; color: #8696a0; }
+.wa-chat { padding: 1rem 0.9rem 1.2rem; display: flex; flex-direction: column; gap: 0.7rem; min-height: 320px; }
+.wa-in {
+  background: var(--wa-panel);
+  color: var(--wa-text);
+  border-radius: 10px;
+  border-top-left-radius: 2px;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  max-width: 88%;
+  align-self: flex-start;
+}
+.wa-in b { color: #fff; }
+.wa-in .t { display: block; text-align: right; font-size: 0.64rem; color: #8696a0; margin-top: 0.3rem; }
+.wa-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; align-self: flex-start; }
+.wa-chip {
+  border: 1px solid var(--wa-green);
+  color: var(--wa-green);
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: transparent;
+}
+.wa-day { align-self: center; background: #1c272e; color: #8696a0; font-size: 0.66rem; padding: 0.25rem 0.8rem; border-radius: 6px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ---------- footer ---------- */
+footer { background: var(--ink-2); color: #9aa0a8; --logo-bg: var(--ink-2); }
+footer .dm-mark { color: #fff; }
+footer .wrap { padding: 3.2rem 24px 2.4rem; display: grid; grid-template-columns: auto 1fr auto; gap: 2.5rem; align-items: start; }
+.foot-brand { display: flex; flex-direction: column; gap: 0.9rem; color: #fff; }
+.foot-brand .brand-txt em { color: #9aa0a8; }
+.foot-note { font-size: 0.82rem; max-width: 52ch; line-height: 1.6; }
+.foot-note b { color: var(--orange); }
+.foot-links { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.foot-links a:hover { color: var(--orange); }
+.foot-base { border-top: 1px solid #2a2f38; padding: 1.1rem 24px; font-size: 0.75rem; text-align: center; letter-spacing: 0.06em; }
+
+/* ---------- stub pages (placeholders for later build steps) ---------- */
+.stub-hero { min-height: calc(100vh - 68px); display: flex; align-items: center; background: var(--mist); }
+.stub-card { background: var(--paper); border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--orange); padding: 3rem; max-width: 640px; margin: 3rem auto; }
+.stub-card h1 { font-size: 2.2rem; margin: 0.9rem 0 1rem; }
+.stub-card ul { margin: 1.2rem 0 1.8rem 1.1rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.95rem; }
+.stub-step { display: inline-block; background: var(--ink); color: #fff; font-weight: 800; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.4rem 0.9rem; }
+
+/* ---------- trip finder wizard ---------- */
+.finder-main { min-height: calc(100vh - 140px); padding: 3rem 0 4rem; background: var(--mist); }
+.crumb { max-width: 860px; margin: 0 auto; }
+.crumb a { font-weight: 800; text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.08em; color: var(--muted); }
+.crumb a:hover { color: var(--orange); }
+.qcard {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--orange);
+  padding: 2.6rem 2.6rem 2.2rem;
+  max-width: 860px;
+  margin: 1.5rem auto;
+  position: relative;
+}
+.qcard h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); margin: 0.9rem 0 1.6rem; }
+.wiz-progress { display: flex; align-items: center; gap: 1rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.wiz-bar { flex: 1; height: 6px; background: var(--mist); }
+.wiz-bar i { display: block; height: 100%; background: var(--orange); transition: width 0.3s ease; }
+.wiz-back { position: absolute; top: 1rem; right: 1.2rem; background: none; border: 0; font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.wiz-back:hover { color: var(--orange); }
+.wiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.wiz-opts.grid6 { grid-template-columns: repeat(3, 1fr); }
+.wiz-opts.grid1 { grid-template-columns: 1fr; }
+.wiz-opt {
+  border: 2px solid var(--line);
+  background: var(--paper);
+  padding: 1rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-align: left;
+  transition: border-color 0.12s ease, background 0.12s ease, transform 0.12s ease;
+}
+.wiz-opt:hover { border-color: var(--orange); background: var(--orange-soft); transform: translateY(-2px); }
+.wiz-opt .ico { font-size: 1.5rem; }
+.wiz-opt .lbl { font-weight: 800; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.04em; }
+.wiz-opt .hint { margin-left: auto; font-size: 0.75rem; color: var(--muted); text-align: right; }
+.wiz-note { margin-top: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+.wiz-note a { color: var(--orange); font-weight: 700; }
+.wiz-notice { margin-top: 1.2rem; border-left: 3px solid var(--orange); background: var(--orange-soft); padding: 1rem 1.2rem; font-size: 0.95rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.wiz-expert { display: flex; flex-direction: column; gap: 1rem; max-width: 420px; }
+.wiz-expert label { font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 0.6rem; justify-content: space-between; }
+.wiz-expert input { width: 90px; border: 2px solid var(--line); padding: 0.5rem; font-weight: 800; text-align: center; }
+.wiz-inline { margin-bottom: 1rem; }
+.wiz-inline select { border: 2px solid var(--line); background: var(--mist); padding: 0.7rem; font-weight: 700; min-width: 260px; }
+.wiz-gear { display: flex; gap: 10px; margin-bottom: 1.1rem; flex-wrap: wrap; }
+.wiz-chip { border: 2px solid var(--line); background: var(--paper); padding: 0.6rem 1rem; font-weight: 700; font-size: 0.85rem; }
+.wiz-chip.on { border-color: var(--orange); background: var(--orange-soft); }
+
+/* ---------- results ---------- */
+.res-summary { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0.5rem 0 1.6rem; }
+.res-chips { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+.res-chips span { background: var(--ink); color: #fff; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.35rem 0.7rem; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.res-tools { display: flex; gap: 8px; }
+.res-tools .btn, .res-actions .btn { padding: 0.65rem 1rem; font-size: 0.75rem; }
+.res-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.result { background: var(--paper); border: 1px solid var(--line); padding: 1.6rem; display: flex; flex-direction: column; gap: 0.9rem; position: relative; }
+.result.top { grid-column: 1 / -1; border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--orange); }
+.top-tag { position: absolute; top: -12px; left: 18px; background: var(--orange); color: #fff; font-weight: 800; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.3rem 0.8rem; }
+.res-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.res-head h3 { font-family: var(--font-display); font-style: italic; text-transform: uppercase; font-size: 1.5rem; }
+.res-sub { color: var(--muted); font-size: 0.9rem; margin-top: 0.2rem; }
+.score-chip { text-align: center; padding: 0.55rem 0.9rem; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); min-width: 86px; }
+.score-chip b { display: block; font-family: var(--font-display); font-style: italic; font-size: 1.7rem; line-height: 1; }
+.score-chip span { font-size: 0.55rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+.score-chip.hot { background: var(--orange); color: #fff; }
+.score-chip.ok { background: var(--ink); color: #fff; }
+.score-chip.cool { background: var(--mist); color: var(--muted); }
+.res-why { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.94rem; }
+.res-pick { background: var(--mist); border-left: 3px solid var(--orange); padding: 0.8rem 1rem; font-size: 0.9rem; }
+.res-vibe { color: var(--muted); font-style: italic; }
+.res-break summary { font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; color: var(--orange); }
+.res-break .score-row { margin-top: 0.5rem; }
+.res-break .score-row .bar { background: var(--mist); }
+.res-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.advisory { background: var(--ink); color: #fff; padding: 1.3rem 1.6rem; margin-bottom: 1.6rem; display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; font-size: 0.98rem; }
+.advisory .btn { margin-left: auto; }
+.gated { margin-top: 2.2rem; border: 2px dashed var(--line); padding: 1.4rem 1.6rem; }
+.gated h3 { text-transform: uppercase; letter-spacing: 0.06em; font-size: 1rem; margin-bottom: 0.4rem; }
+.gated p { font-size: 0.9rem; color: var(--muted); }
+.gated-row { margin-top: 0.5rem; }
+.gated-row b { color: var(--ink); }
+.wait-note { background: var(--orange-soft); border-left: 3px solid var(--orange); padding: 0.8rem 1rem; font-size: 0.9rem; }
+.modal-wrap { position: fixed; inset: 0; background: rgba(20, 22, 26, 0.66); display: flex; align-items: center; justify-content: center; z-index: 90; padding: 20px; }
+.modal { background: var(--paper); border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--orange); padding: 2.2rem; max-width: 480px; width: 100%; }
+.modal h3 { font-size: 1.5rem; margin-bottom: 1.2rem; }
+.pkg { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.pkg td { padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.pkg td:last-child { text-align: right; font-weight: 800; }
+.pkg .tot td { border-bottom: 0; font-weight: 800; font-size: 1.1rem; padding-top: 0.9rem; }
+.modal-note { font-size: 0.82rem; color: var(--muted); margin: 1rem 0 1.4rem; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 0.9rem 1.4rem; font-size: 0.9rem; z-index: 95; box-shadow: var(--shadow-lg); max-width: min(560px, 90vw); }
+.toast a { color: var(--orange); font-weight: 800; }
+
+/* ---------- whatsapp simulator ---------- */
+.wa-page { padding: 3rem 0 4rem; background: var(--mist); min-height: calc(100vh - 140px); }
+.wa-grid { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: start; }
+.wa-page h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0.9rem 0 1rem; }
+.sim-panel, .wa-prefs { background: var(--paper); border: 2px solid var(--ink); padding: 1.3rem 1.4rem; margin-top: 1.6rem; }
+.sim-panel { box-shadow: 8px 8px 0 var(--orange); }
+.sim-title { font-weight: 800; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.68rem; color: var(--muted); margin-bottom: 0.8rem; }
+.sim-btn { display: block; width: 100%; text-align: left; border: 2px solid var(--line); background: var(--paper); padding: 0.7rem 0.9rem; font-weight: 700; font-size: 0.88rem; margin-top: 8px; transition: border-color 0.12s, background 0.12s; }
+.sim-btn:hover { border-color: var(--orange); background: var(--orange-soft); }
+.pref-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.8rem; }
+.pref-row input[type="range"] { accent-color: var(--orange); flex: 1; max-width: 180px; }
+.pref-row select { border: 2px solid var(--line); background: var(--mist); padding: 0.4rem; font-weight: 700; font-size: 0.8rem; }
+.pref-label { font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.62rem; color: var(--muted); margin: 0.9rem 0 0.4rem; }
+.muted-none { font-size: 0.85rem; color: var(--muted); }
+.wa-prefs .wa-consent { margin: 1rem 0 0; }
+.phone-live { position: sticky; top: 92px; }
+.phone-live .wa-chat { height: 430px; overflow-y: auto; }
+.wa-out { background: #005c4b; align-self: flex-end; border-top-left-radius: 10px; border-top-right-radius: 2px; }
+.wa-typing { display: flex; gap: 4px; padding: 0.8rem; width: 64px; }
+.wa-typing i { width: 7px; height: 7px; border-radius: 50%; background: #8696a0; animation: blink 1s infinite; }
+.wa-typing i:nth-child(2) { animation-delay: 0.2s; }
+.wa-typing i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.wa-inputbar { display: flex; gap: 8px; padding: 0.7rem; background: var(--wa-panel); }
+.wa-inputbar input { flex: 1; border: 0; border-radius: 18px; padding: 0.6rem 1rem; background: #2a3942; color: var(--wa-text); font-size: 0.88rem; }
+.wa-inputbar input::placeholder { color: #8696a0; }
+.wa-inputbar button { border: 0; border-radius: 50%; width: 40px; height: 40px; background: var(--wa-green); color: #fff; font-size: 1rem; }
+.wa-in a { color: #53bdeb; font-weight: 700; }
+
+/* ---------- conditions now ---------- */
+.cond-main { padding: 3rem 0 4rem; background: var(--mist); }
+.cond-hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: 1.6rem; flex-wrap: wrap; }
+.cond-hero h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); margin: 0.9rem 0 1rem; }
+.cond-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.8rem; }
+.feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.rep { background: var(--paper); border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform 0.15s, box-shadow 0.15s; }
+.rep:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.rep-old { opacity: 0.62; }
+.rep-visual { position: relative; height: 150px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.rep-visual img { width: 100%; height: 100%; object-fit: cover; }
+.rep-emoji { font-size: 3.4rem; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.35)); }
+.g-desert { background: linear-gradient(135deg, #b45309, #fbbf24); }
+.g-ocean { background: linear-gradient(135deg, #0c4a6e, #38bdf8); }
+.g-lagoon { background: linear-gradient(135deg, #0e7490, #22d3ee); }
+.g-alpine { background: linear-gradient(135deg, #475569, #e2e8f0); }
+.g-forest { background: linear-gradient(135deg, #14532d, #84cc16); }
+.g-sea { background: linear-gradient(135deg, #1e3a8a, #60a5fa); }
+.status-b { position: absolute; top: 10px; left: 10px; font-weight: 800; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.6rem; clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
+.st-on { background: var(--orange); color: #fff; }
+.st-ex { background: #16a34a; color: #fff; }
+.st-wa { background: #eab308; color: #14161a; }
+.st-av { background: #e5e7eb; color: #374151; }
+.st-no { background: #dc2626; color: #fff; }
+.rep-rel { position: absolute; bottom: 10px; right: 10px; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.22rem 0.5rem; background: rgba(20, 22, 26, 0.78); color: #fff; }
+.rel-hi { outline: 1px solid var(--orange); color: #ffb391; }
+.rel-mid { color: #e5e7eb; }
+.rel-old { color: #9ca3af; }
+.rep-body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+.rep-head { display: flex; justify-content: space-between; align-items: baseline; }
+.rep-head h3 { font-family: var(--font-display); font-style: italic; text-transform: uppercase; font-size: 1.15rem; }
+.rep-score { font-family: var(--font-display); font-style: italic; color: var(--orange); font-size: 1.3rem; }
+.rep-sub { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.rep-quote { font-size: 0.95rem; font-style: italic; }
+.rep-meta { font-size: 0.76rem; color: var(--muted); }
+.rep-badge { color: #16a34a; }
+.rep-proof { font-size: 0.76rem; background: var(--orange-soft); border-left: 3px solid var(--orange); padding: 0.5rem 0.7rem; }
+.rep-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; align-items: center; }
+.rep-actions .btn { padding: 0.5rem 0.8rem; font-size: 0.68rem; }
+.rep-up { border: 2px solid var(--line); background: var(--paper); font-weight: 800; font-size: 0.72rem; padding: 0.45rem 0.7rem; }
+.rep-up.on { border-color: var(--orange); color: var(--orange); }
+.topworld { margin-top: 3rem; background: var(--ink); color: #fff; padding: 2.2rem; }
+.tw-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+.tw-head .sub { color: #aab0b8; }
+.tw-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.topworld .wiz-chip { background: transparent; color: #fff; border-color: #3a3f47; }
+.topworld .wiz-chip.on { border-color: var(--orange); background: rgba(242, 82, 27, 0.15); }
+.tw-row { display: grid; grid-template-columns: 52px 40px 1fr auto auto auto; gap: 1rem; align-items: center; padding: 0.85rem 0; border-bottom: 1px solid #2a2f38; }
+.tw-rank { font-family: var(--font-display); font-style: italic; font-size: 1.4rem; color: var(--orange); }
+.tw-emoji { font-size: 1.4rem; }
+.tw-spot small { display: block; font-size: 0.68rem; color: #8b919a; text-transform: uppercase; letter-spacing: 0.08em; }
+.tw-score { font-family: var(--font-display); font-style: italic; font-size: 1.5rem; }
+.tw-score small { font-size: 0.7rem; color: #8b919a; }
+.tw-price { font-size: 0.85rem; color: #aab0b8; }
+.tw-go { font-weight: 800; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--orange); }
+.tw-empty { color: #8b919a; padding: 1rem 0; }
+.modal-post { max-width: 560px; }
+.post-top { display: flex; justify-content: space-between; align-items: baseline; }
+.post-clock { font-family: var(--font-display); font-style: italic; color: var(--orange); font-size: 1.2rem; }
+.post-where { width: 100%; border: 2px solid var(--line); padding: 0.65rem; font-weight: 700; }
+.post-photo { display: inline-block; margin: 1rem 0; font-weight: 700; font-size: 0.85rem; border: 2px dashed var(--line); padding: 0.6rem 1rem; cursor: pointer; }
+.post-photo:hover { border-color: var(--orange); }
+.share-tile { margin: 1rem 0 1.4rem; padding: 2rem 1.6rem; display: flex; flex-direction: column; gap: 0.5rem; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+.share-status { font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.8rem; }
+.share-spot { font-family: var(--font-display); font-style: italic; text-transform: uppercase; font-size: 2.2rem; line-height: 1; }
+.share-stats { font-weight: 700; font-size: 0.95rem; }
+.share-date { font-size: 0.75rem; opacity: 0.85; }
+.share-brand { font-weight: 800; letter-spacing: 0.3em; font-size: 0.62rem; margin-top: 0.6rem; }
+.share-row { flex-wrap: wrap; }
+
+/* ---------- homepage: happening now strip ---------- */
+.now-strip { background: var(--paper); border-top: 1px solid var(--line); }
+.now-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.now-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.now-card { border: 1px solid var(--line); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; transition: transform 0.15s, box-shadow 0.15s; }
+.now-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.now-card b { font-family: var(--font-display); font-style: italic; text-transform: uppercase; font-size: 1.05rem; }
+.now-card .status-b { position: static; align-self: flex-start; }
+.now-card small { color: var(--muted); font-size: 0.78rem; font-weight: 700; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .lockup-card { display: none; }
+  .sports { grid-template-columns: repeat(3, 1fr); }
+  .search-card { grid-template-columns: repeat(2, 1fr); }
+  .search-card .btn { grid-column: 1 / -1; justify-content: center; }
+  .modes, .how-grid { grid-template-columns: 1fr; }
+  .wa-band .wrap { grid-template-columns: 1fr; }
+  .score-panel { grid-template-columns: 1fr; }
+  footer .wrap { grid-template-columns: 1fr; }
+  .topnav a:not(.btn):not(.nav-home) { display: none; }
+  .wiz-opts, .wiz-opts.grid6 { grid-template-columns: 1fr; }
+  .res-grid { grid-template-columns: 1fr; }
+  .qcard { padding: 1.8rem 1.4rem; }
+  .advisory .btn { margin-left: 0; }
+  .wa-grid { grid-template-columns: 1fr; }
+  .phone-live { position: static; justify-self: stretch; }
+  .feed { grid-template-columns: 1fr; }
+  .now-grid { grid-template-columns: repeat(2, 1fr); }
+  .tw-row { grid-template-columns: 40px 32px 1fr auto; }
+  .tw-price, .tw-go { display: none; }
+}
+@media (min-width: 961px) and (max-width: 1180px) {
+  .feed { grid-template-columns: repeat(2, 1fr); }
+}
+
+.view[hidden] { display: none; }
+</style>
+
+<!-- ===== TOPBAR ===== -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#home">
+      <svg class="dm-mark" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon fill="currentColor" points="71,65 294,65 278,140 252,218 222,218 238,116 156,116 119,201 143,201 53,315"/>        
+        <polygon fill="currentColor" points="114,352 196,230 240,304 284,230 344,230 344,352 310,352 310,272 254,340 200,270 160,352"/>
+        <g transform="translate(212 200) rotate(-42.2)">
+          <rect x="-280" y="-27" width="560" height="54" fill="var(--logo-bg,#fff)"/>
+          <polygon fill="#F2521B" points="-273,0 0,-17 273,0 0,17"/>
+        </g>
+      </svg>
+      <span class="brand-txt">
+        <small><i></i>THE<i></i></small>
+        <b>DREAM</b>
+        <em>MACHINE</em>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a class="nav-home" href="#home">Home</a>
+      <a class="btn orange" href="#find">Find my adventure</a>
+      <a href="#find">Find a trip<sup class="nav-tag live">Live</sup></a>
+      <a href="#whatsapp">WhatsApp concierge<sup class="nav-tag live">Live</sup></a>
+      <a href="#conditions">Conditions now<sup class="nav-tag live">Live</sup></a>
+      <a href="#inspire">Inspire me<sup class="nav-tag">V3</sup></a>
+      <a href="#profile">Adventure profile<sup class="nav-tag">V4</sup></a>
+    </nav>
+  </div>
+</header>
+
+
+
+<div class="view" data-view="home">
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Adventure travel, led by conditions · Europe &amp; North Africa</p>
+      <h1 class="display">Where's <span class="hl">good</span> this weekend?</h1>
+      <p class="sub">The Dream Machine is a personalised conditions concierge. It knows what a great trip means to you, watches the forecast continuously, and tells you exactly when and where to go, then books the whole thing in one place.</p>
+      <p class="slogan">When it's on, you're going.</p>
+
+      <!-- sport selector -->
+      <div class="sports" id="sports" role="radiogroup" aria-label="Choose your sport">
+        <label class="tile"><input type="radio" name="sport" value="kitesurf" checked><span class="ico">🪁</span><span class="nm">Kitesurf</span><span class="tag live">● Live</span></label>
+        <label class="tile"><input type="radio" name="sport" value="surf"><span class="ico">🏄</span><span class="nm">Surf</span><span class="tag">V2</span></label>
+        <label class="tile"><input type="radio" name="sport" value="ski"><span class="ico">⛷️</span><span class="nm">Ski</span><span class="tag">V3</span></label>
+        <label class="tile"><input type="radio" name="sport" value="sail"><span class="ico">⛵</span><span class="nm">Sail</span><span class="tag">V5</span></label>
+        <label class="tile"><input type="radio" name="sport" value="windsurf"><span class="ico">🌬️</span><span class="nm">Windsurf</span><span class="tag">V1.5</span></label>
+        <label class="tile"><input type="radio" name="sport" value="hike"><span class="ico">🥾</span><span class="nm">Hike</span><span class="tag">V4</span></label>
+      </div>
+
+      <!-- quick search -->
+      <form class="search-card" id="quickSearch">
+        <div class="field">
+          <label for="qFrom">From</label>
+          <select id="qFrom">
+            <option>London (any airport)</option>
+            <option>Manchester</option>
+            <option>Bristol</option>
+            <option>Liverpool</option>
+            <option>Glasgow</option>
+            <option>Edinburgh</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qWhen">When</label>
+          <select id="qWhen">
+            <option>Next 4 weekends</option>
+            <option>This weekend</option>
+            <option>September</option>
+            <option>October</option>
+            <option>Fully flexible</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qLen">Length</label>
+          <select id="qLen">
+            <option>3 to 4 days</option>
+            <option>2 to 3 days</option>
+            <option>5 to 7 days</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qBudget">Budget</label>
+          <select id="qBudget">
+            <option>&lt; £800 pp</option>
+            <option>&lt; £500 pp</option>
+            <option>&lt; £700 pp</option>
+            <option>&lt; £1,200 pp</option>
+            <option>No limit</option>
+          </select>
+        </div>
+        <button class="btn orange" type="submit">Find my adventure<span class="arw"></span></button>
+      </form>
+      <p class="search-foot">Not ready to book? <a href="#whatsapp">Tell The Dream Machine what you're chasing and we'll WhatsApp you when the conditions line up<span class="arw"></span></a></p>
+    </div>
+
+    <!-- logo lockup -->
+    <div class="lockup-card">
+      <div class="lockup">
+        <svg class="dm-mark" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" aria-label="The Dream Machine logo">
+          <polygon fill="currentColor" points="71,65 294,65 278,140 252,218 222,218 238,116 156,116 119,201 143,201 53,315"/>
+          <!-- bowl edge is formed by the blade cut -->
+          
+          <polygon fill="currentColor" points="114,352 196,230 240,304 284,230 344,230 344,352 310,352 310,272 254,340 200,270 160,352"/>
+          <g transform="translate(212 200) rotate(-42.2)">
+            <rect x="-280" y="-27" width="560" height="54" fill="var(--logo-bg,#fff)"/>
+            <polygon fill="#F2521B" points="-273,0 0,-17 273,0 0,17"/>
+          </g>
+        </svg>
+        <div class="lk-the"><i></i>THE<i></i></div>
+        <div class="lk-dream">DREAM</div>
+        <div class="lk-machine">MACHINE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIVE TICKER ===== -->
+<div class="ticker" aria-label="Live Dream Scores (simulated)">
+  <span class="ticker-label">LIVE&nbsp;BOARD</span>
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- ===== HAPPENING NOW ===== -->
+<section class="pad now-strip">
+  <div class="wrap">
+    <div class="now-head">
+      <div>
+        <p class="kicker">Conditions now · Community evidence</p>
+        <h2 class="display">What's happening <span class="hl">right now</span></h2>
+      </div>
+      <a class="btn" href="#conditions">Open Conditions Now<span class="arw"></span></a>
+    </div>
+    <div class="now-grid">
+      <a class="now-card" href="#conditions"><span class="status-b st-on">🔥 IT'S ON</span><b>Dakhla</b><small>25kt · Flat water · 14 live reports</small></a>
+      <a class="now-card" href="#conditions"><span class="status-b st-on">🔥 IT'S ON</span><b>Ericeira</b><small>1.6m · 12 sec · Offshore · 9 live reports</small></a>
+      <a class="now-card" href="#conditions"><span class="status-b st-ex">🟢 Excellent</span><b>Verbier</b><small>30cm overnight · 31 live reports</small></a>
+      <a class="now-card" href="#conditions"><span class="status-b st-wa">🟡 Building</span><b>Tarifa</b><small>17kt now, 25kt tomorrow · 7 live reports</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THREE WAYS IN ===== -->
+<section class="pad">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Three ways in</p>
+      <h2 class="display">However ready you are, <span class="hl">we're on it</span></h2>
+    </div>
+    <div class="modes">
+      <a class="mode" href="#find">
+        <span class="step"><i class="step-ico">🎯</i>Nearly ready</span>
+        <h3>Find me a trip</h3>
+        <p>You know roughly what you want. Answer seven concierge questions, never a long form, and get trips scored live with a single price for everything.</p>
+        <span class="ex">"3 to 4 days of flat water kiting, under £700, from London."</span>
+        <span class="go">Start the finder<span class="arw"></span></span>
+      </a>
+      <a class="mode" href="#whatsapp">
+        <span class="step"><i class="step-ico">📲</i>Not ready to book</span>
+        <h3>Tell me when to go</h3>
+        <p>Give us a mandate and we watch the weather for you. The moment conditions and price line up, you get one WhatsApp, not a feed of promotions.</p>
+        <span class="ex">"Message me when a September kite trip is excellent and under £700."</span>
+        <span class="go">Set up a Dream Alert<span class="arw"></span></span>
+      </a>
+      <a class="mode" href="#inspire">
+        <span class="step"><i class="step-ico">🎲</i>Open mind</span>
+        <h3>Inspire me</h3>
+        <p>Free Friday to Monday and an appetite for an adventure? See the best trips anywhere right now, across every sport, ranked by Dream Score.</p>
+        <span class="ex">"I have a long weekend next month. Surprise me."</span>
+        <span class="go">Show my weekend board<span class="arw"></span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS / DREAM SCORE ===== -->
+<section class="pad how">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Why it's different</p>
+      <h2 class="display">Conditions decide, <span class="hl">not brochures</span></h2>
+      <p class="sub">Every feature answers one of three questions. Most travel sites are good at the first and third. The Dream Machine exists to be exceptional at the second, then combine all three.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="num">01</div>
+        <h3>Can I go?</h3>
+        <p>Flights, dates, availability and budget: flexible dates, flexible duration, group departures from different airports.</p>
+      </div>
+      <div class="how-card">
+        <div class="num">02</div>
+        <h3>Should I go?</h3>
+        <p>Live conditions, forecast confidence, fit to your ability and safety gates. Sometimes the honest answer is "not yet", and we'll say so.</p>
+      </div>
+      <div class="how-card">
+        <div class="num">03</div>
+        <h3>Can you organise it?</h3>
+        <p>Stay, transfers, equipment, lessons, guides and protection: one package, one price, zero research burden.</p>
+      </div>
+    </div>
+
+    <div class="score-panel">
+      <div class="score-big">
+        <div class="n">92</div>
+        <div class="d">Dream Score</div>
+      </div>
+      <div class="score-rows">
+        <div class="score-row"><span>Conditions</span><span class="bar"><i style="width:96%"></i></span><span class="v">96</span></div>
+        <div class="score-row"><span>Skill fit</span><span class="bar"><i style="width:94%"></i></span><span class="v">94</span></div>
+        <div class="score-row"><span>Travel</span><span class="bar"><i style="width:82%"></i></span><span class="v">82</span></div>
+        <div class="score-row"><span>Value</span><span class="bar"><i style="width:91%"></i></span><span class="v">91</span></div>
+        <div class="score-row"><span>Vibe</span><span class="bar"><i style="width:88%"></i></span><span class="v">88</span></div>
+      </div>
+      <p class="score-note">A 92 does not mean "Dakhla is good". It means "Dakhla is exceptionally good <b>for you</b>, this weekend". And if a forecast sits outside your riding level, say 30 knot gusts for a first timer, that trip drops out of your results entirely, whatever it costs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHATSAPP BAND ===== -->
+<section class="pad wa-band">
+  <div class="wrap">
+    <div>
+      <p class="kicker">The WhatsApp concierge</p>
+      <h2 class="display">We message first <span class="hl">when it's on</span></h2>
+      <p class="sub">Other travel companies wait for you to ask. The Dream Machine watches your spots, your dates and your budget, and speaks up only when it matters.</p>
+      <ul class="wa-list">
+        <li><b>Condition triggers:</b> "Dakhla just hit your Dream threshold."</li>
+        <li><b>Price triggers:</b> "The trip you're watching dropped £96."</li>
+        <li><b>Honest advice:</b> "I'd hold off on Portugal this weekend."</li>
+        <li><b>Concierge before you fly:</b> best sessions, transfers, packing, spot guidance.</li>
+      </ul>
+      <p class="wa-consent">Permission first, always: you opt in during onboarding, set your alert frequency and score threshold, and can mute any destination, or everything, in one tap.</p>
+      <a class="btn orange" href="#whatsapp">Preview the concierge<span class="arw"></span></a>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="wa-head">
+          <div class="wa-ava">DM</div>
+          <div class="who"><b>The Dream Machine</b><span>online · watching 3 spots for you</span></div>
+        </div>
+        <div class="wa-chat">
+          <span class="wa-day">Thursday</span>
+          <div class="wa-in">🪁 <b>Dakhla just hit your Dream threshold.</b><br>Thursday to Monday is now <b>91/100</b> for your kite profile.<br><br>🌬️ 3 or 4 strong riding days<br>🏄 Flat water lagoon conditions<br>✈️ Fits your departure window<br>💰 £642 all in<span class="t">09:41</span></div>
+          <div class="wa-chips"><span class="wa-chip">See trip</span><span class="wa-chip">Keep watching</span><span class="wa-chip">Mute Dakhla</span></div>
+          <div class="wa-in">Heads up: I'd <b>hold off on Portugal</b> this weekend. The swell improved, but the wind now works against your preferred breaks. Morocco looks substantially better.<span class="t">09:42</span></div>
+          <div class="wa-chips"><span class="wa-chip">Show Morocco</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</div>
+
+<div class="view" data-view="find" hidden>
+<main class="finder-main"><div class="wrap"><p class="crumb"><a href="#home"><span class="arw arw-l"></span>Back to the homepage</a></p><div id="wiz"></div><div id="results"></div></div></main>
+</div>
+
+<div class="view" data-view="whatsapp" hidden>
+<main class="wa-page">
+  <div class="wrap wa-grid">
+    <div>
+      <p class="kicker">The concierge that messages first</p>
+      <h1 class="display">Talk to the <span class="hl">machine</span></h1>
+      <p class="sub">This is a working simulator of the Dream Machine WhatsApp bot. It shares the same engine, profile and watchlist as the trip finder. Type into the phone, or press a button below to simulate time passing and watch it message you first.</p>
+
+      <div class="sim-panel">
+        <p class="sim-title">Simulate time passing</p>
+        <button class="sim-btn" data-scenario="spike">🔥 Conditions spike at your best spot</button>
+        <button class="sim-btn" data-scenario="price">💰 Price drops on a watched trip</button>
+        <button class="sim-btn" data-scenario="turn">🌬️ Forecast turns against your plans</button>
+        <button class="sim-btn" data-scenario="pretrip">🧳 48 hours before departure</button>
+        <button class="sim-btn" data-scenario="arrived">📍 You have arrived in Dakhla</button>
+      </div>
+
+      <div class="wa-prefs">
+        <p class="sim-title">Your alert settings</p>
+        <label class="pref-row">Only message me above <b><span id="thVal">85</span></b>
+          <input type="range" id="thRange" min="70" max="95" step="1">
+        </label>
+        <label class="pref-row">Frequency
+          <select id="freqSel">
+            <option>Only exceptional opportunities</option>
+            <option>Maximum once per week</option>
+            <option>Any strong match</option>
+            <option>Price drops only</option>
+            <option>Trips I am watching only</option>
+          </select>
+        </label>
+        <p class="pref-label">Muted destinations</p>
+        <div id="mutedList"></div>
+        <p class="wa-consent">Permission first, always: this channel exists because you opted in, and every alert carries a one tap mute. Try typing "not Dakhla again".</p>
+      </div>
+    </div>
+
+    <div class="phone phone-live">
+      <div class="phone-screen">
+        <div class="wa-head">
+          <div class="wa-ava">DM</div>
+          <div class="who"><b>The Dream Machine</b><span>online · watching your spots</span></div>
+        </div>
+        <div class="wa-chat" id="waChat"></div>
+        <div class="wa-inputbar">
+          <input type="text" id="waText" placeholder="Message the machine" autocomplete="off">
+          <button id="waSend" aria-label="Send">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+</div>
+
+<div class="view" data-view="conditions" hidden>
+<main class="cond-main">
+  <div class="wrap">
+    <div class="cond-hero">
+      <div>
+        <p class="kicker">Conditions now · Live community evidence</p>
+        <h1 class="display">Where is it <span class="hl">going off</span> right now?</h1>
+        <p class="sub">Forecasts predict. People on the beach confirm. Reports expire as they age, locations are verified, and every post leads somewhere you can actually book.</p>
+      </div>
+      <button class="btn orange" id="openPost">📸 Post a report, 20 seconds</button>
+    </div>
+
+    <div class="cond-filters">
+      <button class="wiz-chip" data-filter="mysports">My sports</button>
+      <button class="wiz-chip on" data-filter="anywhere">Anywhere</button>
+      <button class="wiz-chip" data-filter="trending">Trending</button>
+      <button class="wiz-chip" data-filter="best">Best conditions</button>
+      <button class="wiz-chip" data-filter="cheapest">Cheapest trips</button>
+      <button class="wiz-chip" data-filter="europe">Europe</button>
+      <button class="wiz-chip" data-filter="northafrica">North Africa</button>
+    </div>
+
+    <div class="feed" id="feed"></div>
+
+    <section class="topworld" id="top">
+      <div class="tw-head">
+        <div>
+          <p class="kicker">The flagship page</p>
+          <h2 class="display">Top of the <span class="hl">world</span></h2>
+          <p class="sub">The best conditions happening anywhere on the platform, ranked right now.</p>
+        </div>
+        <div class="tw-tabs">
+          <button class="wiz-chip on" data-tw="overall">Top overall</button>
+          <button class="wiz-chip" data-tw="forme">Top for me</button>
+          <button class="wiz-chip" data-tw="under500">Under £500</button>
+          <button class="wiz-chip" data-tw="within3">Within 3 hours</button>
+        </div>
+      </div>
+      <div id="twList"></div>
+    </section>
+  </div>
+</main>
+
+<!-- post a report -->
+<div class="modal-wrap" id="postModal" style="display:none;">
+  <div class="modal modal-post">
+    <div class="post-top">
+      <h3 class="display">Post a report</h3>
+      <span class="post-clock" id="postClock">0s</span>
+    </div>
+    <p class="pref-label">Where are you?</p>
+    <input type="text" id="postWhere" value="Dakhla" class="post-where">
+    <p class="pref-label">What are you doing?</p>
+    <div class="wiz-gear">
+      <button class="wiz-chip on" data-postsport="kite">🪁 Kite</button>
+      <button class="wiz-chip" data-postsport="surf">🏄 Surf</button>
+      <button class="wiz-chip" data-postsport="wind">🌬️ Windsurf</button>
+      <button class="wiz-chip" data-postsport="ski">⛷️ Ski</button>
+      <button class="wiz-chip" data-postsport="sail">⛵ Sail</button>
+      <button class="wiz-chip" data-postsport="hike">🥾 Hike</button>
+    </div>
+    <div id="postQ"></div>
+    <p class="pref-label">Say it in a sentence (optional)</p>
+    <input type="text" id="postComment" placeholder="Butter flat and firing" class="post-where">
+    <label class="post-photo">📷 Add a photo <input type="file" id="postPhoto" accept="image/*" hidden></label>
+    <div class="res-actions">
+      <button class="btn orange" id="postPublish">Publish</button>
+      <button class="btn ghost" id="postCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- share overlay -->
+<div class="modal-wrap" id="shareModal" style="display:none;">
+  <div class="modal">
+    <h3 class="display">Share the moment</h3>
+    <div id="shareCard"></div>
+    <div class="res-actions share-row">
+      <button class="btn ghost" data-sharebtn="Instagram Stories">Instagram</button>
+      <button class="btn ghost" data-sharebtn="WhatsApp">WhatsApp</button>
+      <button class="btn ghost" data-sharebtn="TikTok">TikTok</button>
+      <button class="btn ghost" data-sharebtn="X">X</button>
+      <button class="btn orange" id="shareClose">Done</button>
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+<div class="view" data-view="inspire" hidden><div class="stub-hero"><div class="wrap"><div class="stub-card">
+<span class="stub-step">Build step 4</span>
+<h1 class="display">Your weekend <span class="hl">board</span></h1>
+<p class="sub">Discovery across sports arrives in a later build step: the best adventures anywhere, ranked by Dream Score.</p>
+<a class="btn orange" href="#home"><span class="arw arw-l"></span>Back to the homepage</a>
+</div></div></div></div>
+
+<div class="view" data-view="profile" hidden><div class="stub-hero"><div class="wrap"><div class="stub-card">
+<span class="stub-step">Build step 4</span>
+<h1 class="display">Your adventure <span class="hl">profile</span></h1>
+<p class="sub">The persistent Dream Profile arrives in a later build step: airports, budget band, sport profiles and learned preferences.</p>
+<a class="btn orange" href="#home"><span class="arw arw-l"></span>Back to the homepage</a>
+</div></div></div></div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="brand" href="#home">
+        <svg class="dm-mark" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon fill="currentColor" points="71,65 294,65 278,140 252,218 222,218 238,116 156,116 119,201 143,201 53,315"/>
+          <!-- bowl edge is formed by the blade cut -->          <polygon fill="currentColor" points="114,352 196,230 240,304 284,230 344,230 344,352 310,352 310,272 254,340 200,270 160,352"/>
+          <g transform="translate(212 200) rotate(-42.2)">
+            <rect x="-280" y="-27" width="560" height="54" fill="var(--logo-bg,#1b1f26)"/>
+            <polygon fill="#F2521B" points="-273,0 0,-17 273,0 0,17"/>
+          </g>
+        </svg>
+        <span class="brand-txt">
+          <small><i></i>THE<i></i></small>
+          <b>DREAM</b>
+          <em>MACHINE</em>
+        </span>
+      </a>
+      <p class="slogan" style="color:var(--orange); font-size:0.85rem;">When it's on, you're going.</p>
+    </div>
+    <p class="foot-note"><b>Venture prototype.</b> Built for the IMD Venture Award. All conditions, scores, prices and availability are simulated for demonstration. This is not a real travel service and nothing here can be booked.</p>
+    <nav class="foot-links">
+      <a href="#find">Find a trip</a>
+      <a href="#whatsapp">WhatsApp concierge</a>
+      <a href="#inspire">Inspire me</a>
+      <a href="#profile">Adventure profile</a>
+    </nav>
+  </div>
+  <div class="foot-base">© <span id="yr">2026</span> THE DREAM MACHINE · IMD VENTURE AWARD PROTOTYPE · SIMULATED DATA</div>
+</footer>
+
+
+
+<script>
+// The Dream Machine engine (build step 2)
+// Kitesurf V1: 12 simulated destinations, a deterministic forecast model,
+// and the Dream Score. All data is invented for the prototype.
+
+const DM = (() => {
+
+  const SPOTS = [
+    { id: 'dakhla', name: 'Dakhla', country: 'Morocco', flag: '🇲🇦', water: 'flat',
+      windLow: 18, windHigh: 28, reliability: 0.94, gusty: 0.15, flightHrs: 3.8, transferMin: 25,
+      base4d: 640, warm: true, crowd: 'medium', school: true,
+      vibe: 'Desert lagoon camp, riders from everywhere, zero nightlife pressure' },
+    { id: 'essaouira', name: 'Essaouira', country: 'Morocco', flag: '🇲🇦', water: 'mixed',
+      windLow: 16, windHigh: 26, reliability: 0.82, gusty: 0.3, flightHrs: 3.4, transferMin: 20,
+      base4d: 540, warm: true, crowd: 'low', school: true,
+      vibe: 'Old medina, big beach, wind with a side of culture' },
+    { id: 'tarifa', name: 'Tarifa', country: 'Spain', flag: '🇪🇸', water: 'mixed',
+      windLow: 16, windHigh: 30, reliability: 0.86, gusty: 0.45, flightHrs: 2.9, transferMin: 40,
+      base4d: 560, warm: true, crowd: 'high', school: true,
+      vibe: 'The classic. Levante wind, long beaches, proper nightlife' },
+    { id: 'fuerte', name: 'Fuerteventura', country: 'Canary Islands', flag: '🇪🇸', water: 'flat',
+      windLow: 16, windHigh: 26, reliability: 0.88, gusty: 0.25, flightHrs: 4.2, transferMin: 45,
+      base4d: 610, warm: true, crowd: 'medium', school: true,
+      vibe: 'Sotavento lagoon at low tide, trade winds, volcanic backdrop' },
+    { id: 'lanzarote', name: 'Lanzarote', country: 'Canary Islands', flag: '🇪🇸', water: 'waves',
+      windLow: 14, windHigh: 24, reliability: 0.8, gusty: 0.35, flightHrs: 4.1, transferMin: 30,
+      base4d: 580, warm: true, crowd: 'low', school: true,
+      vibe: 'Wave riding over lava reefs, quiet and raw' },
+    { id: 'paros', name: 'Paros', country: 'Greece', flag: '🇬🇷', water: 'flat',
+      windLow: 15, windHigh: 25, reliability: 0.84, gusty: 0.2, flightHrs: 3.9, transferMin: 20,
+      base4d: 620, warm: true, crowd: 'medium', school: true,
+      vibe: 'Meltemi wind between islands, tavernas after the session' },
+    { id: 'naxos', name: 'Naxos', country: 'Greece', flag: '🇬🇷', water: 'mixed',
+      windLow: 15, windHigh: 26, reliability: 0.83, gusty: 0.25, flightHrs: 4.0, transferMin: 25,
+      base4d: 590, warm: true, crowd: 'low', school: true,
+      vibe: 'Long sandy bays, laguna for freestyle, mellow island pace' },
+    { id: 'stagnone', name: 'Lo Stagnone', country: 'Sicily', flag: '🇮🇹', water: 'flat',
+      windLow: 12, windHigh: 22, reliability: 0.78, gusty: 0.2, flightHrs: 3.2, transferMin: 15,
+      base4d: 520, warm: true, crowd: 'high', school: true,
+      vibe: 'Waist deep lagoon, the easiest place in Europe to learn' },
+    { id: 'trettu', name: 'Punta Trettu', country: 'Sardinia', flag: '🇮🇹', water: 'flat',
+      windLow: 12, windHigh: 24, reliability: 0.76, gusty: 0.25, flightHrs: 2.8, transferMin: 50,
+      base4d: 530, warm: true, crowd: 'low', school: true,
+      vibe: 'Flat, shallow and uncrowded, a hidden freestyle gem' },
+    { id: 'leucate', name: 'Leucate', country: 'France', flag: '🇫🇷', water: 'mixed',
+      windLow: 18, windHigh: 32, reliability: 0.81, gusty: 0.5, flightHrs: 2.1, transferMin: 30,
+      base4d: 470, warm: false, crowd: 'medium', school: true,
+      vibe: 'Tramontane power close to home, strong and gusty' },
+    { id: 'alvor', name: 'Alvor', country: 'Portugal', flag: '🇵🇹', water: 'flat',
+      windLow: 14, windHigh: 22, reliability: 0.74, gusty: 0.3, flightHrs: 2.8, transferMin: 45,
+      base4d: 500, warm: true, crowd: 'medium', school: true,
+      vibe: 'Estuary flats on the Algarve, easy logistics, good food' },
+    { id: 'elgouna', name: 'El Gouna', country: 'Egypt', flag: '🇪🇬', water: 'flat',
+      windLow: 15, windHigh: 24, reliability: 0.9, gusty: 0.15, flightHrs: 5.3, transferMin: 20,
+      base4d: 690, warm: true, crowd: 'medium', school: true,
+      vibe: 'Red Sea lagoons, warm water all year, resort comfort' }
+  ];
+
+  // Deterministic pseudo randomness so the demo is stable between reloads
+  function hash01(seed) {
+    let h = 2166136261;
+    for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15;
+    return (h >>> 0) / 4294967296;
+  }
+
+  // Next 4 weekends (Fri to Mon)
+  function weekends() {
+    const out = [];
+    const now = new Date();
+    const d = new Date(now);
+    d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7 || 7)); // next Friday
+    const fmt = { day: 'numeric', month: 'short' };
+    for (let i = 0; i < 4; i++) {
+      const fri = new Date(d); fri.setDate(d.getDate() + i * 7);
+      const mon = new Date(fri); mon.setDate(fri.getDate() + 3);
+      out.push({
+        idx: i,
+        label: `Fri ${fri.toLocaleDateString('en-GB', fmt)} to Mon ${mon.toLocaleDateString('en-GB', fmt)}`,
+        short: fri.toLocaleDateString('en-GB', fmt)
+      });
+    }
+    return out;
+  }
+
+  // Simulated forecast for a spot on a given weekend
+  function forecast(spot, wIdx) {
+    const r1 = hash01(spot.id + ':wind:' + wIdx);
+    const r2 = hash01(spot.id + ':conf:' + wIdx);
+    const r3 = hash01(spot.id + ':days:' + wIdx);
+    const mid = (spot.windLow + spot.windHigh) / 2;
+    const span = (spot.windHigh - spot.windLow) / 2;
+    // Reliability pulls the draw towards the spot's sweet spot
+    const windAvg = Math.round(mid + (r1 * 2 - 1) * span * (1.25 - spot.reliability));
+    const conf = Math.round((0.55 + 0.4 * (spot.reliability * 0.6 + r2 * 0.4)) * 100) / 100;
+    const goodDays = Math.max(0, Math.min(4, Math.round(4 * (spot.reliability * 0.55 + r3 * 0.45))));
+    const gustFactor = Math.round((spot.gusty * (0.7 + r2 * 0.6)) * 100) / 100;
+    return { windAvg, conf, goodDays, gustFactor };
+  }
+
+  // Price for the package given answers
+  function price(spot, a) {
+    const nights = a.len === 'short' ? 2 : a.len === 'long' ? 6 : 3;
+    const flightVar = hash01(spot.id + ':px') * 90 - 30;
+    let p = spot.base4d * (0.55 + nights * 0.13) + flightVar;
+    if (a.gear === 'rent') p += nights * 38;
+    if (a.level === 'learn') p += nights * 45; // lessons
+    return Math.round(p / 2) * 2;
+  }
+
+  // User wind band in knots
+  function windBand(a) {
+    if (a.mode === 'expert') return [a.windMin, a.windMax];
+    return { light: [12, 17], medium: [16, 23], strong: [21, 30], any: [14, 26] }[a.windBand] || [14, 26];
+  }
+
+  // The Dream Score. Returns null if a safety gate trips.
+  function score(spot, a, wIdx) {
+    const fc = forecast(spot, wIdx);
+    const [lo, hi] = windBand(a);
+
+    // Forecasts beyond the rider's level remove the trip from results entirely
+    if ((a.level === 'first' || a.level === 'learn') && (fc.windAvg > 27 || fc.gustFactor > 0.42)) {
+      const why = fc.windAvg > 27 ? `the window averages ${fc.windAvg} knots` : 'the wind is heavily gusty in this window';
+      return { gated: true, spot, fc, reason: `Removed for your level: ${why}, more than a newer rider should be under.` };
+    }
+
+    // Conditions: wind inside the band, water style match, usable days
+    const midBand = (lo + hi) / 2;
+    const windFit = Math.max(0, 1 - Math.abs(fc.windAvg - midBand) / (hi - lo));
+    const styleMatch = a.style === 'any' ? 0.85
+      : (a.style === 'waves' ? (spot.water === 'waves' ? 1 : spot.water === 'mixed' ? 0.75 : 0.45)
+      : (spot.water === 'flat' ? 1 : spot.water === 'mixed' ? 0.8 : 0.55));
+    const cond = 0.1 + 0.9 * (windFit * 0.5 + (fc.goodDays / 4) * 0.35 + styleMatch * 0.15);
+
+    // Skill fit: gusts and waves punish newer riders, bore experts less
+    const learner = a.level === 'first' || a.level === 'learn';
+    const fit = learner
+      ? 0.95 - fc.gustFactor * 0.9 - (spot.water === 'waves' ? 0.25 : 0) + (spot.school ? 0.08 : 0)
+      : 0.9 - fc.gustFactor * 0.25 + (a.style === 'bigair' && fc.windAvg > 24 ? 0.1 : 0);
+
+    // Travel: flight hours against tolerance, transfer length
+    const travel = Math.max(0.2, 1 - Math.max(0, spot.flightHrs - a.maxFlight) * 0.35 - spot.transferMin / 400);
+
+    // Value: package price against budget
+    const p = price(spot, a);
+    const value = a.budget === 0 ? 0.8 : Math.max(0.15, Math.min(1, 1 - (p - a.budget * 0.72) / (a.budget * 0.7)));
+    if (a.budget > 0 && p > a.budget) {
+      return { gated: false, over: true, spot, fc, p };
+    }
+
+    // Vibe: crowd pressure and warmth
+    const vibe = (spot.crowd === 'low' ? 0.95 : spot.crowd === 'medium' ? 0.85 : 0.72) + (spot.warm ? 0.05 : -0.05);
+
+    const clamp = x => Math.max(0.05, Math.min(1, x));
+    const parts = {
+      conditions: clamp(cond), confidence: clamp(fc.conf), fit: clamp(fit),
+      travel: clamp(travel), value: clamp(value), vibe: clamp(vibe)
+    };
+    const total = Math.round(100 * Math.pow(parts.conditions, 0.5) * Math.pow(parts.confidence, 0.15)
+      * Math.pow(parts.fit, 0.25) * Math.pow(parts.travel, 0.15) * Math.pow(parts.value, 0.15) * Math.pow(parts.vibe, 0.08));
+
+    return { gated: false, over: false, spot, fc, p, parts, total, wIdx };
+  }
+
+  // Rank every spot for the chosen weekend (or the best of all four)
+  function search(a) {
+    const wk = weekends();
+    const results = [];
+    const gated = [];
+    for (const spot of SPOTS) {
+      const tries = a.weekend === 'any' ? [0, 1, 2, 3] : [a.weekend];
+      let best = null;
+      for (const w of tries) {
+        const s = score(spot, a, w);
+        if (s.gated) { if (!best) best = s; continue; }
+        if (s.over) { if (!best || best.gated) best = s; continue; }
+        if (!best || best.gated || best.over || s.total > best.total) best = s;
+      }
+      if (best.gated) gated.push(best);
+      else if (!best.over) results.push(best);
+    }
+    results.sort((x, y) => y.total - x.total);
+    return { results, gated, weekends: wk };
+  }
+
+  return { SPOTS, weekends, forecast, price, score, search, windBand };
+})();
+
+</script>
+<script>
+// The Dream Machine trip finder (build step 2)
+
+const A = {
+  sport: 'kitesurf', level: null, style: null,
+  mode: 'simple', windBand: 'medium', windMin: 16, windMax: 24,
+  weekend: 'any', from: 'London (any airport)', maxFlight: 4.5,
+  budget: 800, gear: 'rent', len: 'mid'
+};
+
+// Prefill from the homepage quick search
+(() => {
+  const q = new URLSearchParams(location.search);
+  if (q.get('sport')) A.sport = q.get('sport');
+  if (q.get('from')) A.from = q.get('from');
+  const when = q.get('when') || '';
+  if (when === 'This weekend') A.weekend = 0;
+  const len = q.get('len') || '';
+  if (len.startsWith('2')) A.len = 'short';
+  if (len.startsWith('5')) A.len = 'long';
+  const b = (q.get('budget') || '').match(/([0-9,]+)/);
+  if (b) A.budget = parseInt(b[1].replace(',', ''), 10);
+  if ((q.get('budget') || '').includes('No limit')) A.budget = 0;
+})();
+
+const wiz = document.getElementById('wiz');
+const resultsEl = document.getElementById('results');
+let step = 0;
+
+const SPORTS = [
+  { v: 'kitesurf', ico: '🪁', label: 'Kitesurf', live: true },
+  { v: 'surf', ico: '🏄', label: 'Surf' }, { v: 'ski', ico: '⛷️', label: 'Ski' },
+  { v: 'sail', ico: '⛵', label: 'Sail' }, { v: 'windsurf', ico: '🌬️', label: 'Windsurf' },
+  { v: 'hike', ico: '🥾', label: 'Hike' }
+];
+
+function progress(n) {
+  return `<div class="wiz-progress"><span>Question ${n} of 7</span><div class="wiz-bar"><i style="width:${Math.round(n / 7 * 100)}%"></i></div></div>`;
+}
+function opts(list, key, cls) {
+  return `<div class="wiz-opts ${cls || ''}">` + list.map(o =>
+    `<button class="wiz-opt" data-key="${key}" data-v="${o.v}">
+      ${o.ico ? `<span class="ico">${o.ico}</span>` : ''}
+      <span class="lbl">${o.label}</span>
+      ${o.hint ? `<span class="hint">${o.hint}</span>` : ''}
+    </button>`).join('') + '</div>';
+}
+function back(n) { return n > 0 ? `<button class="wiz-back" data-back="1"><span class="arw arw-l"></span>Back</button>` : ''; }
+
+const STEPS = [
+  () => `${progress(1)}<h2 class="display">What are we <span class="hl">chasing</span>?</h2>
+    ${opts(SPORTS.map(s => ({ v: s.v, ico: s.ico, label: s.label, hint: s.live ? 'Live in V1' : 'Arriving later' })), 'sport', 'grid6')}
+    <p class="wiz-note">The prototype's conditions engine covers kitesurfing. Other sports reuse the same machinery later.</p>`,
+
+  () => `${progress(2)}${back(1)}<h2 class="display">What is your <span class="hl">level</span>?</h2>
+    ${opts([
+      { v: 'first', ico: '🌱', label: 'First timer', hint: 'Never flown a kite' },
+      { v: 'learn', ico: '📈', label: 'Can ride, want instruction', hint: 'Lessons included' },
+      { v: 'independent', ico: '🪁', label: 'Independent rider', hint: 'No supervision needed' },
+      { v: 'advanced', ico: '🔥', label: 'Advanced', hint: 'Send it' }
+    ], 'level')}`,
+
+  () => `${progress(3)}${back(2)}<h2 class="display">What does a perfect day <span class="hl">look like</span>?</h2>
+    ${opts([
+      { v: 'flat', ico: '🏝️', label: 'Flat water', hint: 'Lagoons and glass' },
+      { v: 'freeride', ico: '🛹', label: 'Freeride', hint: 'Cruise everything' },
+      { v: 'bigair', ico: '🚀', label: 'Big air', hint: 'Strong wind, big jumps' },
+      { v: 'waves', ico: '🌊', label: 'Waves', hint: 'Ride swell' },
+      { v: 'any', ico: '🤷', label: 'Surprise me', hint: 'Best overall' }
+    ], 'style')}`,
+
+  () => `${progress(4)}${back(3)}<h2 class="display">How much <span class="hl">wind</span> do you want?</h2>
+    ${A.mode === 'simple' ? opts([
+      { v: 'light', ico: '🍃', label: 'Light', hint: '12 to 17 knots' },
+      { v: 'medium', ico: '🌬️', label: 'Medium', hint: '16 to 23 knots' },
+      { v: 'strong', ico: '💨', label: 'Strong', hint: '21 to 30 knots' },
+      { v: 'any', ico: '🤷', label: 'Not sure', hint: 'We will judge it' }
+    ], 'windBand') + `<p class="wiz-note"><a href="#" id="expertToggle">Rider who knows their numbers? Switch to expert mode</a></p>`
+    : `<div class="wiz-expert">
+        <label>Lightest wind you would travel for <input type="number" id="wMin" value="${A.windMin}" min="8" max="30"> kt</label>
+        <label>Comfortable maximum <input type="number" id="wMax" value="${A.windMax}" min="12" max="40"> kt</label>
+        <button class="btn orange" id="expertGo">That is my range<span class="arw"></span></button>
+      </div><p class="wiz-note"><a href="#" id="simpleToggle">Back to simple mode</a></p>`}`,
+
+  () => {
+    const wk = DM.weekends();
+    return `${progress(5)}${back(4)}<h2 class="display">When can you <span class="hl">get away</span>?</h2>
+    ${opts([{ v: 'any', ico: '🗓️', label: 'Any of the next 4 weekends', hint: 'We pick the best window' },
+      ...wk.map(w => ({ v: String(w.idx), ico: '📆', label: w.label }))], 'weekend', 'grid1')}`;
+  },
+
+  () => `${progress(6)}${back(5)}<h2 class="display">Where are you <span class="hl">flying from</span>?</h2>
+    <div class="wiz-inline">
+      <select id="fromSel">
+        ${['London (any airport)', 'Manchester', 'Bristol', 'Liverpool', 'Glasgow', 'Edinburgh'].map(c => `<option${c === A.from ? ' selected' : ''}>${c}</option>`).join('')}
+      </select>
+    </div>
+    ${opts([
+      { v: '3', ico: '🛫', label: 'Short hops only', hint: 'Under 3 hours' },
+      { v: '4.5', ico: '✈️', label: 'Medium haul is fine', hint: 'Under 4.5 hours' },
+      { v: '99', ico: '🌍', label: 'Anywhere with wind', hint: 'No limit' }
+    ], 'maxFlight')}`,
+
+  () => `${progress(7)}${back(6)}<h2 class="display">Budget and <span class="hl">gear</span>?</h2>
+    <div class="wiz-gear">
+      <button class="wiz-chip ${A.gear === 'rent' ? 'on' : ''}" data-gear="rent">🎒 Rent everything there</button>
+      <button class="wiz-chip ${A.gear === 'own' ? 'on' : ''}" data-gear="own">🧳 Bringing my own kit</button>
+    </div>
+    ${opts([
+      { v: '500', ico: '💷', label: 'Under £500' }, { v: '700', ico: '💷', label: 'Under £700' },
+      { v: '800', ico: '💷', label: 'Under £800' }, { v: '1200', ico: '💷', label: 'Under £1,200' },
+      { v: '0', ico: '🤑', label: 'No limit' }
+    ], 'budget')}
+    <p class="wiz-note">That is enough for us to start searching. Everything else we learn as you go.</p>`
+];
+
+function renderStep() {
+  resultsEl.innerHTML = '';
+  wiz.style.display = '';
+  wiz.innerHTML = `<div class="qcard">${STEPS[step]()}</div>`;
+  wiz.querySelectorAll('.wiz-opt').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.key; let v = b.dataset.v;
+    if (k === 'sport' && v !== 'kitesurf') {
+      A.sport = 'kitesurf';
+      wiz.querySelector('.qcard').insertAdjacentHTML('beforeend',
+        `<div class="wiz-notice">That vertical arrives in a later version. The prototype rides on: <b>kitesurf</b>.
+         <button class="btn orange" id="contKite">Continue with kitesurf<span class="arw"></span></button></div>`);
+      document.getElementById('contKite').addEventListener('click', () => { step = 1; renderStep(); });
+      return;
+    }
+    if (k === 'weekend') v = v === 'any' ? 'any' : parseInt(v, 10);
+    if (k === 'maxFlight') v = parseFloat(v);
+    if (k === 'budget') v = parseInt(v, 10);
+    A[k] = v;
+    if (k === 'maxFlight') A.from = document.getElementById('fromSel').value;
+    if (step === 6) { runSearch(); return; }
+    step++; renderStep();
+  }));
+  const bk = wiz.querySelector('[data-back]');
+  if (bk) bk.addEventListener('click', () => { step--; renderStep(); });
+  const ex = document.getElementById('expertToggle');
+  if (ex) ex.addEventListener('click', e => { e.preventDefault(); A.mode = 'expert'; renderStep(); });
+  const si = document.getElementById('simpleToggle');
+  if (si) si.addEventListener('click', e => { e.preventDefault(); A.mode = 'simple'; renderStep(); });
+  const eg = document.getElementById('expertGo');
+  if (eg) eg.addEventListener('click', () => {
+    A.windMin = parseInt(document.getElementById('wMin').value, 10) || 16;
+    A.windMax = parseInt(document.getElementById('wMax').value, 10) || 24;
+    step++; renderStep();
+  });
+  wiz.querySelectorAll('[data-gear]').forEach(c => c.addEventListener('click', () => {
+    A.gear = c.dataset.gear;
+    wiz.querySelectorAll('[data-gear]').forEach(x => x.classList.toggle('on', x.dataset.gear === A.gear));
+  }));
+}
+
+// ---------- results ----------
+function bandLabel() {
+  const [lo, hi] = DM.windBand(A);
+  return `${lo} to ${hi} kt`;
+}
+function levelLabel() {
+  return { first: 'First timer', learn: 'Learning rider', independent: 'Independent rider', advanced: 'Advanced rider' }[A.level] || 'Rider';
+}
+function confLabel(c) { return c >= 0.8 ? 'High' : c >= 0.65 ? 'Medium' : 'Low'; }
+function scoreCls(t) { return t >= 85 ? 'hot' : t >= 70 ? 'ok' : 'cool'; }
+
+function why(r, wkLabel) {
+  const styleTxt = { flat: 'flat water', freeride: 'easy freeride water', bigair: 'strong wind for big air',
+    waves: 'wave riding', any: 'the best overall conditions' }[A.style];
+  const budgetTxt = A.budget ? `under £${A.budget}` : 'any budget';
+  return `You asked for ${styleTxt}, wind around ${bandLabel()} and ${budgetTxt} from ${A.from}. ` +
+    `${r.spot.name} is the strongest match for ${wkLabel}.`;
+}
+
+function card(r, wk, top) {
+  const w = wk[r.wIdx];
+  const pct = x => Math.round(x * 100);
+  return `<article class="result ${top ? 'top' : ''}" data-spot="${r.spot.id}">
+    ${top ? '<div class="top-tag">Top pick</div>' : ''}
+    <div class="res-head">
+      <div>
+        <h3>🪁 ${r.spot.name} <span class="flag">${r.spot.flag}</span></h3>
+        <p class="res-sub">${r.spot.country} · ${w.label}</p>
+      </div>
+      <div class="score-chip ${scoreCls(r.total)}"><b>${r.total}</b><span>Dream Score</span></div>
+    </div>
+    <ul class="res-why">
+      <li>🌬️ Around ${r.fc.windAvg} kt, ${r.fc.goodDays} of 4 good riding days</li>
+      <li>📈 Forecast confidence ${confLabel(r.fc.conf)} (${pct(r.fc.conf)}%)</li>
+      <li>✈️ ${r.spot.flightHrs} hr flight, ${r.spot.transferMin} min transfer</li>
+      <li>🏨 Stay and transfers included${A.gear === 'rent' ? ' · 🪁 rental included' : ''}${A.level === 'learn' || A.level === 'first' ? ' · 🎓 lessons included' : ''}</li>
+      <li>💰 <b>£${r.p} per person</b>, everything in</li>
+    </ul>
+    <p class="res-pick">${why(r, w.label)} <span class="res-vibe">${r.spot.vibe}.</span></p>
+    <details class="res-break">
+      <summary>Open the score</summary>
+      ${['conditions', 'confidence', 'fit', 'travel', 'value', 'vibe'].map(k =>
+        `<div class="score-row"><span>${{ conditions: 'Conditions', confidence: 'Confidence', fit: 'Skill fit', travel: 'Travel', value: 'Value', vibe: 'Vibe' }[k]}</span>
+         <span class="bar"><i style="width:${pct(r.parts[k])}%"></i></span><span class="v">${pct(r.parts[k])}</span></div>`).join('')}
+    </details>
+    <div class="res-actions">
+      <button class="btn orange" data-book="${r.spot.id}">Book</button>
+      <button class="btn ghost" data-watch="${r.spot.id}">Watch this trip</button>
+      <button class="btn ghost" data-wait="${r.spot.id}">Wait for better conditions</button>
+    </div>
+  </article>`;
+}
+
+let sortMode = 'score';
+function runSearch() {
+  wiz.style.display = 'none';
+  const { results, gated, weekends: wk } = DM.search(A);
+  if (sortMode === 'price') results.sort((a, b) => a.p - b.p);
+  const chips = [`🪁 Kitesurf`, levelLabel(), bandLabel(), A.weekend === 'any' ? 'Next 4 weekends' : wk[A.weekend].label,
+    `From ${A.from}`, A.budget ? `Under £${A.budget}` : 'No budget cap', A.gear === 'rent' ? 'Renting gear' : 'Own gear'];
+  let html = `<div class="res-summary">
+      <div class="res-chips">${chips.map(c => `<span>${c}</span>`).join('')}</div>
+      <div class="res-tools">
+        <button class="btn ghost" id="editAns">Change answers</button>
+        <button class="btn ghost" id="cheaper">${sortMode === 'price' ? 'Rank by score' : 'Show me cheaper'}</button>
+      </div>
+    </div>`;
+  if (!results.length) {
+    html += `<div class="advisory">Nothing honest to sell you this window. The forecast does not meet your bar, and we will not pretend otherwise.
+      <a class="btn orange" href="#whatsapp">Set a Dream Alert instead<span class="arw"></span></a></div>`;
+  } else {
+    if (results[0].total < 80 && sortMode === 'score') {
+      html += `<div class="advisory">Honestly? Nothing is exceptional in this window. ${results[0].spot.name} at ${results[0].total} is decent, not dreamy.
+        Waiting is smart: tell the concierge to watch it for you. <a class="btn orange" href="#whatsapp">Set a Dream Alert<span class="arw"></span></a></div>`;
+    }
+    html += `<div class="res-grid">${results.map((r, i) => card(r, wk, i === 0 && sortMode === 'score')).join('')}</div>`;
+  }
+  if (gated.length) {
+    html += `<div class="gated"><h3>Removed for your level</h3>
+      <p>The forecast in this window is beyond what a newer rider should be under, so these dropped out of your results whatever the price:</p>
+      ${gated.map(g => `<p class="gated-row"><b>${g.spot.name}</b>: ${g.reason}</p>`).join('')}</div>`;
+  }
+  resultsEl.innerHTML = html;
+
+  document.getElementById('editAns').addEventListener('click', () => { step = 0; renderStep(); });
+  document.getElementById('cheaper').addEventListener('click', () => { sortMode = sortMode === 'price' ? 'score' : 'price'; runSearch(); });
+  resultsEl.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => bookModal(b.dataset.book)));
+  resultsEl.querySelectorAll('[data-watch]').forEach(b => b.addEventListener('click', () => watch(b.dataset.watch)));
+  resultsEl.querySelectorAll('[data-wait]').forEach(b => b.addEventListener('click', () => waitFor(b.dataset.wait)));
+  window.scrollTo(0, 0);
+}
+
+function findResult(id) {
+  const { results } = DM.search(A);
+  return results.find(r => r.spot.id === id);
+}
+
+function bookModal(id) {
+  const r = findResult(id); if (!r) return;
+  const nights = A.len === 'short' ? 2 : A.len === 'long' ? 6 : 3;
+  const flight = Math.round(r.p * 0.38), stay = Math.round(r.p * 0.34), transfer = Math.round(r.p * 0.06);
+  const extras = r.p - flight - stay - transfer;
+  document.body.insertAdjacentHTML('beforeend', `<div class="modal-wrap" id="modal">
+    <div class="modal">
+      <h3 class="display">Your ${r.spot.name} package</h3>
+      <table class="pkg">
+        <tr><td>✈️ Flights from ${A.from}</td><td>£${flight}</td></tr>
+        <tr><td>🏨 ${nights} nights near the spot</td><td>£${stay}</td></tr>
+        <tr><td>🚐 Transfers both ways</td><td>£${transfer}</td></tr>
+        <tr><td>${A.gear === 'rent' ? '🪁 Kite and board rental' : '🎒 Kit carriage'}${A.level === 'learn' || A.level === 'first' ? ' + lessons' : ''}</td><td>£${extras}</td></tr>
+        <tr class="tot"><td>Total per person</td><td>£${r.p}</td></tr>
+      </table>
+      <p class="modal-note">The prototype stops here: payment, names and tickets are out of scope. In the real product this is one checkout.</p>
+      <div class="res-actions">
+        <button class="btn orange" id="mClose">Got it</button>
+        <button class="btn ghost" id="mWatch">Watch instead</button>
+      </div>
+    </div></div>`);
+  document.getElementById('mClose').addEventListener('click', () => document.getElementById('modal').remove());
+  document.getElementById('mWatch').addEventListener('click', () => { document.getElementById('modal').remove(); watch(id); });
+}
+
+function watch(id) {
+  const list = JSON.parse(localStorage.getItem('dm.watch') || '[]');
+  if (!list.includes(id)) list.push(id);
+  localStorage.setItem('dm.watch', JSON.stringify(list));
+  const r = findResult(id);
+  toast(`Watching ${r ? r.spot.name : id}. The concierge will message you when it beats your threshold. <a href="#whatsapp">Preview it<span class="arw"></span></a>`);
+}
+
+function waitFor(id) {
+  const wk = DM.weekends();
+  let best = null;
+  for (let w = 0; w < 4; w++) {
+    const s = DM.score(DM.SPOTS.find(x => x.id === id), A, w);
+    if (!s.gated && !s.over && (!best || s.total > best.total)) best = s;
+  }
+  const el = resultsEl.querySelector(`[data-spot="${id}"]`);
+  if (el && best) {
+    el.insertAdjacentHTML('beforeend', `<div class="wait-note">Patience pays: the best window we can see is <b>${wk[best.wIdx].label}</b> at a projected <b>${best.total}</b>. We would wait, and watch it for you.</div>`);
+  }
+}
+
+function toast(msg) {
+  const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 6000);
+}
+
+renderStep();
+
+</script>
+<script>
+// The Dream Machine WhatsApp concierge simulator (build step 3)
+// Rule based chat over the same engine as the trip finder.
+
+const PROFILE = {
+  sport: 'kitesurf', level: 'independent', style: 'flat', mode: 'simple', windBand: 'medium',
+  windMin: 16, windMax: 24, weekend: 'any', from: 'London (any airport)', maxFlight: 4.5,
+  budget: 800, gear: 'rent', len: 'mid'
+};
+(() => {
+  const saved = localStorage.getItem('dm.search');
+  if (!saved) return;
+  const q = new URLSearchParams(saved);
+  if (q.get('from')) PROFILE.from = q.get('from');
+  const b = (q.get('budget') || '').match(/([0-9,]+)/);
+  if (b) PROFILE.budget = parseInt(b[1].replace(',', ''), 10);
+})();
+
+const WA = {
+  muted: JSON.parse(localStorage.getItem('dm.muted') || '[]'),
+  watch: JSON.parse(localStorage.getItem('dm.watch') || '[]'),
+  threshold: parseInt(localStorage.getItem('dm.threshold') || '85', 10),
+  save() {
+    localStorage.setItem('dm.muted', JSON.stringify(this.muted));
+    localStorage.setItem('dm.watch', JSON.stringify(this.watch));
+    localStorage.setItem('dm.threshold', String(this.threshold));
+  }
+};
+
+const chat = document.getElementById('waChat');
+const wk = DM.weekends();
+
+function now() {
+  return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+}
+function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+function addMsg(html, who, chips) {
+  const div = document.createElement('div');
+  div.className = who === 'out' ? 'wa-in wa-out' : 'wa-in';
+  div.innerHTML = html + `<span class="t">${now()}</span>`;
+  chat.appendChild(div);
+  if (chips && chips.length) {
+    const row = document.createElement('div');
+    row.className = 'wa-chips';
+    chips.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'wa-chip';
+      b.textContent = c.label;
+      b.addEventListener('click', () => c.act());
+      row.appendChild(b);
+    });
+    chat.appendChild(row);
+  }
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function typing(onDone, delay) {
+  const el = document.createElement('div');
+  el.className = 'wa-in wa-typing';
+  el.innerHTML = '<i></i><i></i><i></i>';
+  chat.appendChild(el);
+  chat.scrollTop = chat.scrollHeight;
+  setTimeout(() => { el.remove(); onDone(); }, delay || 700);
+}
+
+function bot(html, chips, delay) { typing(() => addMsg(html, 'in', chips), delay); }
+
+// ---------- searches over the shared engine ----------
+function ranked(filter) {
+  const { results } = DM.search(PROFILE);
+  let list = results.filter(r => !WA.muted.includes(r.spot.id));
+  if (filter) list = list.filter(filter);
+  return list;
+}
+function spotByName(txt) {
+  return DM.SPOTS.find(s => txt.includes(s.name.toLowerCase()) || txt.includes(s.id));
+}
+function tripChips(r, extra) {
+  const chips = [
+    { label: 'See trip', act: () => { dmGo('find'); } },
+    { label: 'Watch this trip', act: () => watchSpot(r.spot) },
+    { label: 'Mute ' + r.spot.name, act: () => muteSpot(r.spot.name.toLowerCase()) }
+  ];
+  return extra ? [extra, ...chips] : chips;
+}
+function tripLine(r) {
+  const w = wk[r.wIdx];
+  return `🪁 <b>${r.spot.name}</b> ${r.spot.flag} scores <b>${r.total}</b> for your kite profile.<br>` +
+    `${w.label}. Around ${r.fc.windAvg} kt, ${r.fc.goodDays} of 4 good days. £${r.p} all in.`;
+}
+
+function watchSpot(spot) {
+  if (!WA.watch.includes(spot.id)) WA.watch.push(spot.id);
+  WA.save(); renderPrefs();
+  bot(`Watching <b>${spot.name}</b>. You will hear from me when it beats ${WA.threshold}, and if the price moves.`);
+}
+function muteSpot(txt) {
+  const s = spotByName(txt);
+  if (!s) { bot('Which spot should I mute?'); return; }
+  if (!WA.muted.includes(s.id)) WA.muted.push(s.id);
+  WA.save(); renderPrefs();
+  const alts = ranked().slice(0, 2).map(r => r.spot.name);
+  bot(`Got it. <b>${s.name}</b> is muted.` + (alts.length ? ` Best alternatives right now are <b>${alts.join('</b> and <b>')}</b>.` : ''),
+    alts.length ? [{ label: 'Show ' + alts[0], act: () => showBest() }] : null);
+}
+
+function showBest(filter, intro) {
+  const list = ranked(filter);
+  if (!list.length) { bot('Nothing honest to send you for that. I will keep watching.'); return; }
+  const r = list[0];
+  bot((intro || 'Best match right now:') + '<br><br>' + tripLine(r), tripChips(r));
+}
+
+// ---------- free text understanding ----------
+function handle(text) {
+  addMsg(esc(text), 'out');
+  const t = text.toLowerCase().trim();
+  const notMatch = t.match(/^not\s+([a-z\s]+?)(\s+again)?$/);
+  if (notMatch || t.startsWith('mute ')) { muteSpot(notMatch ? notMatch[1] : t.replace('mute ', '')); return; }
+  if (t.includes('unmute') || t.includes('reset')) {
+    WA.muted = []; WA.save(); renderPrefs(); bot('All destinations are back on the board.'); return;
+  }
+  if (t.includes('warmer')) { showBest(r => r.spot.warm, 'Warm water it is. Best warm option:'); return; }
+  if (t.includes('cheap') || t.includes('budget')) {
+    const list = ranked().sort((a, b) => a.p - b.p);
+    if (list.length) bot('Cheapest trip that still clears your bar:<br><br>' + tripLine(list[0]), tripChips(list[0]));
+    return;
+  }
+  const s = spotByName(t);
+  if (s) {
+    let best = null;
+    for (let w = 0; w < 4; w++) {
+      const sc = DM.score(s, PROFILE, w);
+      if (!sc.gated && !sc.over && (!best || sc.total > best.total)) best = sc;
+    }
+    if (best) bot(`Best window for <b>${s.name}</b> is <b>${wk[best.wIdx].label}</b> at a projected <b>${best.total}</b>.`, tripChips(best));
+    else bot(`${s.name} does not clear your bar in the next four weekends. I will say so the moment it does.`);
+    return;
+  }
+  if (t.includes('weekend') || t.includes('anything good') || t.includes('good?')) {
+    showBest(null, 'For your next free weekend, this is the one:'); return;
+  }
+  if (t.includes('help') || t.includes('what can')) { intro(true); return; }
+  bot('I can answer things like "anything good next weekend", "somewhere warmer", "cheaper", "not Dakhla again" or just name a spot.', [
+    { label: 'Anything good next weekend?', act: () => handle('anything good next weekend') },
+    { label: 'Somewhere warmer', act: () => handle('somewhere warmer') }
+  ]);
+}
+
+// ---------- proactive scenarios (simulated time passing) ----------
+const SCENARIOS = {
+  spike() {
+    const list = ranked();
+    if (!list.length) { bot('Everything is muted, so no alerts would fire.'); return; }
+    const r = list[0];
+    bot(`🔥 <b>IT'S ON. ${r.spot.name} just passed your ${WA.threshold} threshold.</b><br><br>` +
+      `${wk[r.wIdx].label} is now <b>${r.total}/100</b> for your kite profile.<br><br>` +
+      `🌬️ ${r.fc.windAvg} kt and ${r.spot.water === 'flat' ? 'flat water' : 'workable water'}<br>` +
+      `📸 14 live reports from the beach in the past hour agree with the forecast<br>` +
+      `✈️ Fits your departure window from ${PROFILE.from}<br>💰 £${r.p} all in`,
+      tripChips(r, { label: 'See live reports', act: () => { dmGo('conditions'); } }));
+  },
+  price() {
+    const list = ranked();
+    const watched = list.find(r => WA.watch.includes(r.spot.id)) || list[0];
+    if (!watched) return;
+    const drop = 40 + Math.round(watched.p * 0.08);
+    bot(`The ${watched.spot.name} trip you are watching just dropped <b>£${drop}</b>.<br>` +
+      `Conditions hold at ${watched.total}/100. New price <b>£${watched.p - drop}pp</b>.<br>Want me to hold the itinerary?`,
+      [{ label: 'Hold it', act: () => bot('Held for 24 hours. The real product would take a deposit here; the prototype stops at the door.') },
+       ...tripChips(watched)]);
+  },
+  turn() {
+    const list = ranked();
+    const watched = list.find(r => WA.watch.includes(r.spot.id)) || list.find(r => r.spot.id === 'alvor') || list[1] || list[0];
+    const alt = list.find(r => r.spot.id !== (watched && watched.spot.id));
+    if (!watched || !alt) return;
+    bot(`Heads up: I would hold off on <b>${watched.spot.name}</b> this weekend. The forecast improved on paper, but the wind direction turned against your kind of water. ` +
+      `<b>${alt.spot.name}</b> looks substantially better.`,
+      [{ label: 'Show ' + alt.spot.name, act: () => bot(tripLine(alt), tripChips(alt)) },
+       { label: 'Keep my plans', act: () => bot('Understood. I will keep watching both and warn you if it gets worse.') }]);
+  },
+  pretrip() {
+    const list = ranked();
+    const r = list.find(x => WA.watch.includes(x.spot.id)) || list[0];
+    if (!r) return;
+    bot(`Your <b>${r.spot.name}</b> weekend is looking excellent.<br><br>` +
+      `Friday ⭐⭐⭐⭐<br>Saturday ⭐⭐⭐⭐⭐<br>Sunday ⭐⭐⭐⭐<br><br>` +
+      `Best session: <b>Saturday 13:00 to 17:00</b>.<br>` +
+      `Transfer, rental booking and launch guidance are in your trip pack.`,
+      [{ label: 'Packing list', act: () => bot('Pack: harness, wetsuit 3/2, sunscreen, licence for rental gear, cash for the beach cafe. Kites and board are waiting at the centre.') }]);
+  },
+  arrived() {
+    bot(`You are in Dakhla. Wind is coming up earlier than expected today.<br>` +
+      `Your best window is <b>11:30 to 15:30</b>. Launch from the north corner of the lagoon, the shuttle leaves at 11:00.`,
+      [{ label: 'Log a report', act: () => {
+          bot(`One tap and done: 🔥 Epic, 24 kt, flat, quiet.<br><br>Published to Conditions Now.`);
+          setTimeout(() => bot(`Your report helped <b>82 people</b> understand today's conditions. That is the flywheel turning.`,
+            [{ label: 'See Conditions Now', act: () => { dmGo('conditions'); } }]), 1600);
+        } },
+       { label: 'Directions', act: () => bot('Pinned: north lagoon launch, 12 minutes from camp. The real product opens your maps app here.') }]);
+  }
+};
+
+// ---------- preferences card ----------
+function renderPrefs() {
+  const mutedEl = document.getElementById('mutedList');
+  mutedEl.innerHTML = WA.muted.length
+    ? WA.muted.map(id => {
+        const s = DM.SPOTS.find(x => x.id === id);
+        return `<button class="wiz-chip on" data-unmute="${id}">${s ? s.name : id} ✕</button>`;
+      }).join('')
+    : '<span class="muted-none">Nothing muted</span>';
+  mutedEl.querySelectorAll('[data-unmute]').forEach(b => b.addEventListener('click', () => {
+    WA.muted = WA.muted.filter(x => x !== b.dataset.unmute);
+    WA.save(); renderPrefs();
+  }));
+  document.getElementById('thVal').textContent = WA.threshold;
+}
+
+function intro(again) {
+  bot(`${again ? 'Quick reminder of what I do.' : 'This is the concierge that messages first.'}<br><br>` +
+    `You gave me a mandate: kitesurf, around ${DM.windBand(PROFILE)[0]} to ${DM.windBand(PROFILE)[1]} kt, under £${PROFILE.budget} from ${PROFILE.from}. ` +
+    `I watch the forecast and the live reports, and I speak up only above your threshold of ${WA.threshold}.<br><br>` +
+    `Try me: "anything good next weekend", "somewhere warmer", or "not Dakhla again". ` +
+    `The buttons on the left simulate time passing.`,
+    [{ label: 'Anything good next weekend?', act: () => handle('anything good next weekend') }]);
+}
+
+// ---------- wire up ----------
+document.querySelectorAll('[data-scenario]').forEach(b =>
+  b.addEventListener('click', () => SCENARIOS[b.dataset.scenario]()));
+
+const input = document.getElementById('waText');
+document.getElementById('waSend').addEventListener('click', send);
+input.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+function send() {
+  const v = input.value.trim();
+  if (!v) return;
+  input.value = '';
+  handle(v);
+}
+
+const th = document.getElementById('thRange');
+th.value = WA.threshold;
+th.addEventListener('input', () => { WA.threshold = parseInt(th.value, 10); WA.save(); renderPrefs(); });
+
+renderPrefs();
+intro(false);
+
+</script>
+<script>
+// Conditions Now: the social evidence layer (build step 3)
+// Every number here is simulated for the prototype.
+
+const STATUS = {
+  on: { label: "🔥 IT'S ON", cls: 'st-on' },
+  excellent: { label: '🟢 Excellent', cls: 'st-ex' },
+  watch: { label: '🟡 Worth watching', cls: 'st-wa' },
+  avg: { label: '⚪ Average', cls: 'st-av' },
+  no: { label: '🔴 Not worth travelling for', cls: 'st-no' }
+};
+const SPORT_LABEL = { kite: 'Kitesurfing', surf: 'Surfing', ski: 'Skiing', sail: 'Sailing', hike: 'Hiking', wind: 'Windsurfing' };
+
+let REPORTS = [
+  { spot: 'Dakhla', country: 'Morocco', flag: '🇲🇦', sport: 'kite', emoji: '🪁', grad: 'g-desert', status: 'on',
+    stats: '25kt · Flat water', quote: '25 knots, butter flat water. Absolutely firing.',
+    mins: 18, reports: 14, up: 31, user: 'Yara', level: 'Advanced rider', badge: 'Posted from destination',
+    region: 'na', price: 594, flightHrs: 3.8, score: 96, proof: '27 users are here · 14 from London considering this weekend · 4 local experts confirm' },
+  { spot: 'Ericeira', country: 'Portugal', flag: '🇵🇹', sport: 'surf', emoji: '🏄', grad: 'g-ocean', status: 'on',
+    stats: '1.6m · 12 sec · Offshore', quote: 'Clean sets at head high, offshore and almost nobody out.',
+    mins: 11, reports: 9, up: 24, user: 'Tomas', level: 'Intermediate surfer', badge: 'Verified traveller',
+    region: 'eu', price: 412, flightHrs: 2.7, score: 94, proof: '12 users are here · 9 from London considering this weekend · 2 local experts confirm' },
+  { spot: 'Verbier', country: 'Switzerland', flag: '🇨🇭', sport: 'ski', emoji: '⛷️', grad: 'g-alpine', status: 'excellent',
+    stats: '30cm overnight · Clear', quote: '30cm overnight. First tracks above 2,200m.',
+    mins: 42, reports: 31, up: 47, user: 'Camille', level: 'Expert skier', badge: 'Local',
+    region: 'eu', price: 655, flightHrs: 1.8, score: 92 },
+  { spot: 'Fuerteventura', country: 'Canary Islands', flag: '🇪🇸', sport: 'kite', emoji: '🪁', grad: 'g-lagoon', status: 'excellent',
+    stats: '22kt building · Lagoon', quote: 'Local report: wind is building earlier than forecast. Expect 25kt from 13:00.',
+    mins: 26, reports: 11, up: 19, user: 'Sotavento Kite Centre', level: 'Kite school', badge: 'Local expert',
+    region: 'eu', price: 610, flightHrs: 4.2, score: 90 },
+  { spot: 'Paros', country: 'Greece', flag: '🇬🇷', sport: 'sail', emoji: '⛵', grad: 'g-sea', status: 'excellent',
+    stats: '18kt Meltemi · Slight sea', quote: 'Perfect force 5 between the islands. Full main and grins all round.',
+    mins: 74, reports: 6, up: 12, user: 'Elena', level: 'Day skipper', badge: 'Verified traveller',
+    region: 'eu', price: 520, flightHrs: 3.9, score: 89 },
+  { spot: 'Dolomites', country: 'Italy', flag: '🇮🇹', sport: 'hike', emoji: '🥾', grad: 'g-forest', status: 'excellent',
+    stats: 'Dry trails · 19°C · Clear', quote: 'Dry rock, cool air, views forever on the Alta Via.',
+    mins: 95, reports: 8, up: 15, user: 'Jonas', level: 'Regular hiker', badge: 'Verified traveller',
+    region: 'eu', price: 380, flightHrs: 2.1, score: 87 },
+  { spot: 'Tarifa', country: 'Spain', flag: '🇪🇸', sport: 'kite', emoji: '🪁', grad: 'g-lagoon', status: 'watch',
+    stats: '17kt now · 25kt tomorrow', quote: 'Levante is teasing. Tomorrow looks like the day.',
+    mins: 53, reports: 7, up: 9, user: 'Marco', level: 'Independent rider', badge: 'Local',
+    region: 'eu', price: 486, flightHrs: 2.9, score: 78 },
+  { spot: 'Chamonix', country: 'France', flag: '🇫🇷', sport: 'hike', emoji: '🥾', grad: 'g-alpine', status: 'watch',
+    stats: 'Fresh snow above 2,600m', quote: 'High routes are icing up. Valley walks still lovely.',
+    mins: 130, reports: 12, up: 8, user: 'Aiguille Guides', level: 'Mountain guides', badge: 'Local expert',
+    region: 'eu', price: 445, flightHrs: 1.7, score: 74 },
+  { spot: 'Lo Stagnone', country: 'Sicily', flag: '🇮🇹', sport: 'kite', emoji: '🪁', grad: 'g-lagoon', status: 'avg',
+    stats: '13kt · Flat', quote: 'Light but rideable on the big kite. Lagoon is warm.',
+    mins: 210, reports: 4, up: 5, user: 'Priya', level: 'Learning rider', badge: 'Verified traveller',
+    region: 'eu', price: 505, flightHrs: 3.2, score: 66 },
+  { spot: 'Alvor', country: 'Portugal', flag: '🇵🇹', sport: 'kite', emoji: '🪁', grad: 'g-sea', status: 'no',
+    stats: '8kt · Glassy', quote: '8 knots and glassy. Bring a book.',
+    mins: 380, reports: 3, up: 6, user: 'Ben', level: 'Independent rider', badge: 'Verified traveller',
+    region: 'eu', price: 448, flightHrs: 2.8, score: 41 }
+];
+
+const MY_SPORTS = ['kite', 'wind'];
+let activeFilter = 'anywhere';
+
+function relevance(mins) {
+  if (mins < 60) return { label: 'HIGH relevance', cls: 'rel-hi' };
+  if (mins < 240) return { label: 'MEDIUM relevance', cls: 'rel-mid' };
+  return { label: 'Historical', cls: 'rel-old' };
+}
+function ago(mins) {
+  if (mins < 1) return 'just now';
+  if (mins < 60) return mins + ' minutes ago';
+  if (mins < 1440) return Math.round(mins / 60) + ' hours ago';
+  return 'yesterday';
+}
+
+function feedList() {
+  let list = [...REPORTS];
+  if (activeFilter === 'mysports') list = list.filter(r => MY_SPORTS.includes(r.sport));
+  if (activeFilter === 'europe') list = list.filter(r => r.region === 'eu');
+  if (activeFilter === 'northafrica') list = list.filter(r => r.region === 'na');
+  if (activeFilter === 'trending') list.sort((a, b) => b.reports - a.reports);
+  if (activeFilter === 'best') list.sort((a, b) => b.score - a.score);
+  if (activeFilter === 'cheapest') list.sort((a, b) => a.price - b.price);
+  return list;
+}
+
+function repCard(r, i) {
+  const st = STATUS[r.status];
+  const rel = relevance(r.mins);
+  return `<article class="rep ${rel.cls === 'rel-old' ? 'rep-old' : ''}" data-i="${i}">
+    <div class="rep-visual ${r.grad}">
+      ${r.photo ? `<img src="${r.photo}" alt="">` : `<span class="rep-emoji">${r.emoji}</span>`}
+      <span class="status-b ${st.cls}">${st.label}</span>
+      <span class="rep-rel ${rel.cls}">${rel.label}</span>
+    </div>
+    <div class="rep-body">
+      <div class="rep-head">
+        <h3>${r.spot} <span class="flag">${r.flag}</span></h3>
+        <span class="rep-score">${r.score}</span>
+      </div>
+      <p class="rep-sub">${SPORT_LABEL[r.sport]} · ${r.country} · ${r.stats}</p>
+      <p class="rep-quote">"${r.quote}"</p>
+      <p class="rep-meta">${r.user} · ${r.level} · <b class="rep-badge">✓ ${r.badge}</b></p>
+      <p class="rep-meta">${ago(r.mins)} · ${r.reports} live report${r.reports === 1 ? '' : 's'}</p>
+      ${r.proof ? `<p class="rep-proof">${r.proof}</p>` : ''}
+      <div class="rep-actions">
+        <a class="btn orange" href="#find">See trip</a>
+        <button class="btn ghost" data-watch="${r.spot}">Watch</button>
+        <button class="btn ghost" data-share="${i}">Share</button>
+        <button class="rep-up" data-up="${i}">▲ ${r.up}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderFeed() {
+  const list = feedList();
+  document.getElementById('feed').innerHTML = list.map((r) => repCard(r, REPORTS.indexOf(r))).join('');
+  document.querySelectorAll('[data-up]').forEach(b => b.addEventListener('click', () => {
+    const r = REPORTS[+b.dataset.up];
+    if (r.voted) return;
+    r.up++; r.voted = true; b.textContent = '▲ ' + r.up; b.classList.add('on');
+  }));
+  document.querySelectorAll('[data-watch]').forEach(b => b.addEventListener('click', () => {
+    sToast(`Watching ${b.dataset.watch}. The concierge will message you when it is on.`);
+  }));
+  document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', () => shareModal(REPORTS[+b.dataset.share])));
+}
+
+// ---------- Top of the World ----------
+let twTab = 'overall';
+function renderTop() {
+  let list = [...REPORTS].sort((a, b) => b.score - a.score);
+  if (twTab === 'forme') list = list.filter(r => MY_SPORTS.includes(r.sport));
+  if (twTab === 'under500') list = list.filter(r => r.price < 500);
+  if (twTab === 'within3') list = list.filter(r => r.flightHrs <= 3);
+  list = list.slice(0, 5);
+  document.getElementById('twList').innerHTML = list.map((r, i) => {
+    const st = STATUS[r.status];
+    return `<div class="tw-row">
+      <span class="tw-rank">#${i + 1}</span>
+      <span class="tw-emoji">${r.emoji}</span>
+      <span class="tw-spot"><b>${r.spot}</b> ${r.flag}<small>${SPORT_LABEL[r.sport]} · ${st.label}</small></span>
+      <span class="tw-score">${r.score}<small>/100</small></span>
+      <span class="tw-price">from £${r.price}</span>
+      <a class="tw-go" href="#find">See trip<span class="arw"></span></a>
+    </div>`;
+  }).join('') || '<p class="tw-empty">Nothing qualifies right now. The machine refuses to pretend.</p>';
+}
+
+// ---------- posting ----------
+const SPORTQ = {
+  kite: [['Wind', ['Light', 'Medium', 'Strong', 'Nuking']], ['Water', ['Flat', 'Chop', 'Waves']]],
+  surf: [['Waves', ['Waist high', 'Head high', 'Overhead']], ['Wind', ['Offshore', 'Cross shore', 'Onshore']]],
+  ski: [['Snow', ['Fresh', 'Groomed', 'Icy']], ['Visibility', ['Clear', 'Mixed', 'White out']]],
+  sail: [['Wind', ['Force 3', 'Force 4', 'Force 5', 'Force 6']], ['Sea', ['Calm', 'Slight', 'Rough']]],
+  hike: [['Trail', ['Dry', 'Muddy', 'Snowy']], ['Visibility', ['Clear', 'Mixed', 'Fog']]],
+  wind: [['Wind', ['Light', 'Medium', 'Strong', 'Nuking']], ['Water', ['Flat', 'Chop', 'Waves']]]
+};
+const HOWMAP = { Epic: 'on', Good: 'excellent', Okay: 'avg', Poor: 'no' };
+const post = { where: 'Dakhla', sport: 'kite', how: 'Epic', picks: {}, photo: null };
+let postTimer = null, postSeconds = 0;
+
+function chipRow(label, values, key, sel) {
+  return `<p class="pref-label">${label}</p><div class="wiz-gear">` +
+    values.map(v => `<button class="wiz-chip ${sel === v ? 'on' : ''}" data-pk="${key}" data-pv="${v}">${v}</button>`).join('') + '</div>';
+}
+function renderPostQ() {
+  const qs = SPORTQ[post.sport];
+  document.getElementById('postQ').innerHTML =
+    chipRow('How is it?', ['Epic', 'Good', 'Okay', 'Poor'], 'how', post.how) +
+    qs.map(([label, vals]) => chipRow(label, vals, label, post.picks[label])).join('') +
+    chipRow('Crowd', ['Empty', 'Quiet', 'Busy', 'Rammed'], 'Crowd', post.picks.Crowd);
+  document.querySelectorAll('[data-pk]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.pk === 'how') post.how = b.dataset.pv; else post.picks[b.dataset.pk] = b.dataset.pv;
+    renderPostQ();
+  }));
+}
+function openPost() {
+  document.getElementById('postModal').style.display = 'flex';
+  post.picks = {}; post.how = 'Epic'; post.photo = null; postSeconds = 0;
+  document.getElementById('postClock').textContent = '0s';
+  postTimer = setInterval(() => { postSeconds++; document.getElementById('postClock').textContent = postSeconds + 's'; }, 1000);
+  renderPostQ();
+}
+function publish() {
+  clearInterval(postTimer);
+  const stats = Object.values(post.picks).join(' · ') || 'Report';
+  const emoji = { kite: '🪁', surf: '🏄', ski: '⛷️', sail: '⛵', hike: '🥾', wind: '🌬️' }[post.sport];
+  REPORTS.unshift({
+    spot: document.getElementById('postWhere').value, country: 'Live report', flag: '📍', sport: post.sport,
+    emoji, grad: 'g-desert', status: HOWMAP[post.how], stats,
+    quote: document.getElementById('postComment').value || post.how + ' out here right now.',
+    mins: 0, reports: 1, up: 0, user: 'You', level: 'Independent rider', badge: 'Posted from destination',
+    region: 'na', price: 594, flightHrs: 3.8, score: post.how === 'Epic' ? 93 : post.how === 'Good' ? 84 : post.how === 'Okay' ? 65 : 40,
+    photo: post.photo
+  });
+  document.getElementById('postModal').style.display = 'none';
+  renderFeed(); renderTop();
+  sToast(`Published in ${postSeconds} seconds. Your report is live and will help others decide.`);
+  window.scrollTo({ top: document.getElementById('feed').offsetTop - 120, behavior: 'smooth' });
+}
+
+// ---------- sharing ----------
+function shareModal(r) {
+  const st = STATUS[r.status];
+  const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('shareCard').innerHTML =
+    `<div class="share-tile ${r.grad}">
+      <span class="share-status">${st.label}</span>
+      <span class="share-spot">${r.spot}</span>
+      <span class="share-stats">${r.stats} · Dream Score ${r.score}</span>
+      <span class="share-date">${date}</span>
+      <span class="share-brand">THE <b>DREAM</b> MACHINE</span>
+    </div>`;
+  document.getElementById('shareModal').style.display = 'flex';
+}
+
+function sToast(msg) {
+  const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 5000);
+}
+
+// ---------- wire up ----------
+document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
+  activeFilter = b.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach(x => x.classList.toggle('on', x === b));
+  renderFeed();
+}));
+document.querySelectorAll('[data-tw]').forEach(b => b.addEventListener('click', () => {
+  twTab = b.dataset.tw;
+  document.querySelectorAll('[data-tw]').forEach(x => x.classList.toggle('on', x === b));
+  renderTop();
+}));
+document.getElementById('openPost').addEventListener('click', openPost);
+document.getElementById('postPublish').addEventListener('click', publish);
+document.getElementById('postCancel').addEventListener('click', () => { clearInterval(postTimer); document.getElementById('postModal').style.display = 'none'; });
+document.getElementById('shareClose').addEventListener('click', () => { document.getElementById('shareModal').style.display = 'none'; });
+document.querySelectorAll('[data-sharebtn]').forEach(b => b.addEventListener('click', () =>
+  sToast('Share endpoints are out of scope in the prototype. The overlay above is what would land on ' + b.dataset.sharebtn + '.')));
+document.querySelectorAll('[data-postsport]').forEach(b => b.addEventListener('click', () => {
+  post.sport = b.dataset.postsport;
+  document.querySelectorAll('[data-postsport]').forEach(x => x.classList.toggle('on', x === b));
+  renderPostQ();
+}));
+document.getElementById('postPhoto').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (f) { post.photo = URL.createObjectURL(f); sToast('Photo attached.'); }
+});
+
+renderFeed();
+renderTop();
+
+</script>
+<script>
+// The Dream Machine — homepage interactions (build step 1)
+
+// Simulated live Dream Scores for the ticker band
+const TICKER = [
+  { ico: '🪁', spot: 'Dakhla', score: 92, trend: '▲' },
+  { ico: '🪁', spot: 'Tarifa', score: 88, trend: '▲' },
+  { ico: '🏄', spot: 'Ericeira', score: 91, trend: '▲' },
+  { ico: '🪁', spot: 'Fuerteventura', score: 85, trend: '' },
+  { ico: '🏄', spot: 'Taghazout', score: 84, trend: '▼' },
+  { ico: '⛵', spot: 'Lefkada', score: 83, trend: '▲' },
+  { ico: '🥾', spot: 'Dolomites', score: 87, trend: '' },
+  { ico: '🪁', spot: 'Essaouira', score: 86, trend: '▲' },
+  { ico: '🪁', spot: 'Paros', score: 81, trend: '▼' },
+  { ico: '⛷️', spot: 'Verbier', score: 71, trend: '' }
+];
+
+const track = document.getElementById('tickerTrack');
+if (track) {
+  const html = TICKER.map(t => {
+    const scoreCls = t.score >= 85 ? 'score' : 'score mid';
+    const trend = t.trend === '▲' ? '<span class="up">▲</span>'
+      : t.trend === '▼' ? '<span class="down">▼</span>' : '';
+    return `<span class="tick-item">${t.ico} ${t.spot} <span class="${scoreCls}">${t.score}</span>${trend}</span>`;
+  }).join('');
+  track.innerHTML = html + html; // duplicated so the loop is seamless
+}
+
+// Quick search → hands off to the trip finder (build step 2)
+const form = document.getElementById('quickSearch');
+if (form) {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const sportEl = document.querySelector('#sports input:checked');
+    const q = new URLSearchParams({
+      sport: sportEl ? sportEl.value : 'kitesurf',
+      from: document.getElementById('qFrom').value,
+      when: document.getElementById('qWhen').value,
+      len: document.getElementById('qLen').value,
+      budget: document.getElementById('qBudget').value
+    });
+    localStorage.setItem('dm.search', q.toString());
+    dmGo('find', q);
+  });
+}
+
+const yr = document.getElementById('yr');
+if (yr) yr.textContent = new Date().getFullYear();
+
+</script>
+<script>
+function dmGo(view, q) {
+  document.querySelectorAll('.view').forEach(v => { v.hidden = v.dataset.view !== view; });
+  if (q) {
+    if (q.get('from')) A.from = q.get('from');
+    if (q.get('when') === 'This weekend') A.weekend = 0;
+    const b = (q.get('budget') || '').match(/([0-9,]+)/);
+    if (b) A.budget = parseInt(b[1].replace(',', ''), 10);
+    if ((q.get('budget') || '').includes('No limit')) A.budget = 0;
+    A.sport = 'kitesurf';
+    step = 0; renderStep();
+  }
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const v = a.getAttribute('href').slice(1);
+  if (['home', 'find', 'whatsapp', 'conditions', 'inspire', 'profile'].includes(v)) { e.preventDefault(); dmGo(v); }
+});
+</script>

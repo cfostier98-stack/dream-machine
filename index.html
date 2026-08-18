@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Dream Machine: When it's on, you're going.</title>
+<link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ===== TOPBAR ===== -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="dm-mark" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon fill="currentColor" points="71,65 294,65 278,140 252,218 222,218 238,116 156,116 119,201 143,201 53,315"/>        
+        <polygon fill="currentColor" points="114,352 196,230 240,304 284,230 344,230 344,352 310,352 310,272 254,340 200,270 160,352"/>
+        <g transform="translate(212 200) rotate(-42.2)">
+          <rect x="-280" y="-27" width="560" height="54" fill="var(--logo-bg,#fff)"/>
+          <polygon fill="#F2521B" points="-273,0 0,-17 273,0 0,17"/>
+        </g>
+      </svg>
+      <span class="brand-txt">
+        <small><i></i>THE<i></i></small>
+        <b>DREAM</b>
+        <em>MACHINE</em>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a class="nav-home" href="index.html">Home</a>
+      <a class="btn orange" href="find.html">Find my adventure</a>
+      <a href="find.html">Find a trip<sup class="nav-tag live">Live</sup></a>
+      <a href="whatsapp.html">WhatsApp concierge<sup class="nav-tag live">Live</sup></a>
+      <a href="conditions.html">Conditions now<sup class="nav-tag live">Live</sup></a>
+      <a href="inspire.html">Inspire me<sup class="nav-tag">V3</sup></a>
+      <a href="profile.html">Adventure profile<sup class="nav-tag">V4</sup></a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Adventure travel, led by conditions · Europe &amp; North Africa</p>
+      <h1 class="display">Where's <span class="hl">good</span> this weekend?</h1>
+      <p class="sub">The Dream Machine is a personalised conditions concierge. It knows what a great trip means to you, watches the forecast continuously, and tells you exactly when and where to go, then books the whole thing in one place.</p>
+      <p class="slogan">When it's on, you're going.</p>
+
+      <!-- sport selector -->
+      <div class="sports" id="sports" role="radiogroup" aria-label="Choose your sport">
+        <label class="tile"><input type="radio" name="sport" value="kitesurf" checked><span class="ico">🪁</span><span class="nm">Kitesurf</span><span class="tag live">● Live</span></label>
+        <label class="tile"><input type="radio" name="sport" value="surf"><span class="ico">🏄</span><span class="nm">Surf</span><span class="tag">V2</span></label>
+        <label class="tile"><input type="radio" name="sport" value="ski"><span class="ico">⛷️</span><span class="nm">Ski</span><span class="tag">V3</span></label>
+        <label class="tile"><input type="radio" name="sport" value="sail"><span class="ico">⛵</span><span class="nm">Sail</span><span class="tag">V5</span></label>
+        <label class="tile"><input type="radio" name="sport" value="windsurf"><span class="ico">🌬️</span><span class="nm">Windsurf</span><span class="tag">V1.5</span></label>
+        <label class="tile"><input type="radio" name="sport" value="hike"><span class="ico">🥾</span><span class="nm">Hike</span><span class="tag">V4</span></label>
+      </div>
+
+      <!-- quick search -->
+      <form class="search-card" id="quickSearch">
+        <div class="field">
+          <label for="qFrom">From</label>
+          <select id="qFrom">
+            <option>London (any airport)</option>
+            <option>Manchester</option>
+            <option>Bristol</option>
+            <option>Liverpool</option>
+            <option>Glasgow</option>
+            <option>Edinburgh</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qWhen">When</label>
+          <select id="qWhen">
+            <option>Next 4 weekends</option>
+            <option>This weekend</option>
+            <option>September</option>
+            <option>October</option>
+            <option>Fully flexible</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qLen">Length</label>
+          <select id="qLen">
+            <option>3 to 4 days</option>
+            <option>2 to 3 days</option>
+            <option>5 to 7 days</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qBudget">Budget</label>
+          <select id="qBudget">
+            <option>&lt; £800 pp</option>
+            <option>&lt; £500 pp</option>
+            <option>&lt; £700 pp</option>
+            <option>&lt; £1,200 pp</option>
+            <option>No limit</option>
+          </select>
+        </div>
+        <button class="btn orange" type="submit">Find my adventure<span class="arw"></span></button>
+      </form>
+      <p class="search-foot">Not ready to book? <a href="whatsapp.html">Tell The Dream Machine what you're chasing and we'll WhatsApp you when the conditions line up<span class="arw"></span></a></p>
+    </div>
+
+    <!-- logo lockup -->
+    <div class="lockup-card">
+      <div class="lockup">
+        <svg class="dm-mark" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" aria-label="The Dream Machine logo">
+          <polygon fill="currentColor" points="71,65 294,65 278,140 252,218 222,218 238,116 156,116 119,201 143,201 53,315"/>
+          <!-- bowl edge is formed by the blade cut -->
+          
+          <polygon fill="currentColor" points="114,352 196,230 240,304 284,230 344,230 344,352 310,352 310,272 254,340 200,270 160,352"/>
+          <g transform="translate(212 200) rotate(-42.2)">
+            <rect x="-280" y="-27" width="560" height="54" fill="var(--logo-bg,#fff)"/>
+            <polygon fill="#F2521B" points="-273,0 0,-17 273,0 0,17"/>
+          </g>
+        </svg>
+        <div class="lk-the"><i></i>THE<i></i></div>
+        <div class="lk-dream">DREAM</div>
+        <div class="lk-machine">MACHINE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIVE TICKER ===== -->
+<div class="ticker" aria-label="Live Dream Scores (simulated)">
+  <span class="ticker-label">LIVE&nbsp;BOARD</span>
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- ===== HAPPENING NOW ===== -->
+<section class="pad now-strip">
+  <div class="wrap">
+    <div class="now-head">
+      <div>
+        <p class="kicker">Conditions now · Community evidence</p>
+        <h2 class="display">What's happening <span class="hl">right now</span></h2>
+      </div>
+      <a class="btn" href="conditions.html">Open Conditions Now<span class="arw"></span></a>
+    </div>
+    <div class="now-grid">
+      <a class="now-card" href="conditions.html"><span class="status-b st-on">🔥 IT'S ON</span><b>Dakhla</b><small>25kt · Flat water · 14 live reports</small></a>
+      <a class="now-card" href="conditions.html"><span class="status-b st-on">🔥 IT'S ON</span><b>Ericeira</b><small>1.6m · 12 sec · Offshore · 9 live reports</small></a>
+      <a class="now-card" href="conditions.html"><span class="status-b st-ex">🟢 Excellent</span><b>Verbier</b><small>30cm overnight · 31 live reports</small></a>
+      <a class="now-card" href="conditions.html"><span class="status-b st-wa">🟡 Building</span><b>Tarifa</b><small>17kt now, 25kt tomorrow · 7 live reports</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THREE WAYS IN ===== -->
+<section class="pad">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Three ways in</p>
+      <h2 class="display">However ready you are, <span class="hl">we're on it</span></h2>
+    </div>
+    <div class="modes">
+      <a class="mode" href="find.html">
+        <span class="step"><i class="step-ico">🎯</i>Nearly ready</span>
+        <h3>Find me a trip</h3>
+        <p>You know roughly what you want. Answer seven concierge questions, never a long form, and get trips scored live with a single price for everything.</p>
+        <span class="ex">"3 to 4 days of flat water kiting, under £700, from London."</span>
+        <span class="go">Start the finder<span class="arw"></span></span>
+      </a>
+      <a class="mode" href="whatsapp.html">
+        <span class="step"><i class="step-ico">📲</i>Not ready to book</span>
+        <h3>Tell me when to go</h3>
+        <p>Give us a mandate and we watch the weather for you. The moment conditions and price line up, you get one WhatsApp, not a feed of promotions.</p>
+        <span class="ex">"Message me when a September kite trip is excellent and under £700."</span>
+        <span class="go">Set up a Dream Alert<span class="arw"></span></span>
+      </a>
+      <a class="mode" href="inspire.html">
+        <span class="step"><i class="step-ico">🎲</i>Open mind</span>
+        <h3>Inspire me</h3>
+        <p>Free Friday to Monday and an appetite for an adventure? See the best trips anywhere right now, across every sport, ranked by Dream Score.</p>
+        <span class="ex">"I have a long weekend next month. Surprise me."</span>
+        <span class="go">Show my weekend board<span class="arw"></span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS / DREAM SCORE ===== -->
+<section class="pad how">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Why it's different</p>
+      <h2 class="display">Conditions decide, <span class="hl">not brochures</span></h2>
+      <p class="sub">Every feature answers one of three questions. Most travel sites are good at the first and third. The Dream Machine exists to be exceptional at the second, then combine all three.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="num">01</div>
+        <h3>Can I go?</h3>
+        <p>Flights, dates, availability and budget: flexible dates, flexible duration, group departures from different airports.</p>
+      </div>
+      <div class="how-card">
+        <div class="num">02</div>
+        <h3>Should I go?</h3>
+        <p>Live conditions, forecast confidence, fit to your ability and safety gates. Sometimes the honest answer is "not yet", and we'll say so.</p>
+      </div>
+      <div class="how-card">
+        <div class="num">03</div>
+        <h3>Can you organise it?</h3>
+        <p>Stay, transfers, equipment, lessons, guides and protection: one package, one price, zero research burden.</p>
+      </div>
+    </div>
+
+    <div class="score-panel">
+      <div class="score-big">
+        <div class="n">92</div>
+        <div class="d">Dream Score</div>
+      </div>
+      <div class="score-rows">
+        <div class="score-row"><span>Conditions</span><span class="bar"><i style="width:96%"></i></span><span class="v">96</span></div>
+        <div class="score-row"><span>Skill fit</span><span class="bar"><i style="width:94%"></i></span><span class="v">94</span></div>
+        <div class="score-row"><span>Travel</span><span class="bar"><i style="width:82%"></i></span><span class="v">82</span></div>
+        <div class="score-row"><span>Value</span><span class="bar"><i style="width:91%"></i></span><span class="v">91</span></div>
+        <div class="score-row"><span>Vibe</span><span class="bar"><i style="width:88%"></i></span><span class="v">88</span></div>
+      </div>
+      <p class="score-note">A 92 does not mean "Dakhla is good". It means "Dakhla is exceptionally good <b>for you</b>, this weekend". And if a forecast sits outside your riding level, say 30 knot gusts for a first timer, that trip drops out of your results entirely, whatever it costs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHATSAPP BAND ===== -->
+<section class="pad wa-band">
+  <div class="wrap">
+    <div>
+      <p class="kicker">The WhatsApp concierge</p>
+      <h2 class="display">We message first <span class="hl">when it's on</span></h2>
+      <p class="sub">Other travel companies wait for you to ask. The Dream Machine watches your spots, your dates and your budget, and speaks up only when it matters.</p>
+      <ul class="wa-list">
+        <li><b>Condition triggers:</b> "Dakhla just hit your Dream threshold."</li>
+        <li><b>Price triggers:</b> "The trip you're watching dropped £96."</li>
+        <li><b>Honest advice:</b> "I'd hold off on Portugal this weekend."</li>
+        <li><b>Concierge before you fly:</b> best sessions, transfers, packing, spot guidance.</li>
+      </ul>
+      <p class="wa-consent">Permission first, always: you opt in during onboarding, set your alert frequency and score threshold, and can mute any destination, or everything, in one tap.</p>
+      <a class="btn orange" href="whatsapp.html">Preview the concierge<span class="arw"></span></a>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="wa-head">
+          <div class="wa-ava">DM</div>
+          <div class="who"><b>The Dream Machine</b><span>online · watching 3 spots for you</span></div>
+        </div>
+        <div class="wa-chat">
+          <span class="wa-day">Thursday</span>
+          <div class="wa-in">🪁 <b>Dakhla just hit your Dream threshold.</b><br>Thursday to Monday is now <b>91/100</b> for your kite profile.<br><br>🌬️ 3 or 4 strong riding days<br>🏄 Flat water lagoon conditions<br>✈️ Fits your departure window<br>💰 £642 all in<span class="t">09:41</span></div>
+          <div class="wa-chips"><span class="wa-chip">See trip</span><span class="wa-chip">Keep watching</span><span class="wa-chip">Mute Dakhla</span></div>
+          <div class="wa-in">Heads up: I'd <b>hold off on Portugal</b> this weekend. The swell improved, but the wind now works against your preferred breaks. Morocco looks substantially better.<span class="t">09:42</span></div>
+          <div class="wa-chips"><span class="wa-chip">Show Morocco</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="brand" href="index.html">
+        <svg class="dm-mark" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon fill="currentColor" points="71,65 294,65 278,140 252,218 222,218 238,116 156,116 119,201 143,201 53,315"/>
+          <!-- bowl edge is formed by the blade cut -->          <polygon fill="currentColor" points="114,352 196,230 240,304 284,230 344,230 344,352 310,352 310,272 254,340 200,270 160,352"/>
+          <g transform="translate(212 200) rotate(-42.2)">
+            <rect x="-280" y="-27" width="560" height="54" fill="var(--logo-bg,#1b1f26)"/>
+            <polygon fill="#F2521B" points="-273,0 0,-17 273,0 0,17"/>
+          </g>
+        </svg>
+        <span class="brand-txt">
+          <small><i></i>THE<i></i></small>
+          <b>DREAM</b>
+          <em>MACHINE</em>
+        </span>
+      </a>
+      <p class="slogan" style="color:var(--orange); font-size:0.85rem;">When it's on, you're going.</p>
+    </div>
+    <p class="foot-note"><b>Venture prototype.</b> Built for the IMD Venture Award. All conditions, scores, prices and availability are simulated for demonstration. This is not a real travel service and nothing here can be booked.</p>
+    <nav class="foot-links">
+      <a href="find.html">Find a trip</a>
+      <a href="whatsapp.html">WhatsApp concierge</a>
+      <a href="inspire.html">Inspire me</a>
+      <a href="profile.html">Adventure profile</a>
+    </nav>
+  </div>
+  <div class="foot-base">© <span id="yr">2026</span> THE DREAM MACHINE · IMD VENTURE AWARD PROTOTYPE · SIMULATED DATA</div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

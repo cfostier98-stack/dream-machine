@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conditions Now | The Dream Machine</title>
+<link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo-mark.svg" alt="" style="width:40px;height:40px;">
+      <span class="brand-txt"><small><i></i>THE<i></i></small><b>DREAM</b><em>MACHINE</em></span>
+    </a>
+    <nav class="topnav">
+      <a class="nav-home" href="index.html">Home</a>
+      <a href="find.html">Find a trip<sup class="nav-tag live">Live</sup></a>
+      <a href="whatsapp.html">WhatsApp concierge<sup class="nav-tag live">Live</sup></a>
+      <a href="conditions.html">Conditions now<sup class="nav-tag live">Live</sup></a>
+      <a href="inspire.html">Inspire me<sup class="nav-tag">V3</sup></a>
+      <a href="profile.html">Adventure profile<sup class="nav-tag">V4</sup></a>
+    </nav>
+  </div>
+</header>
+
+<main class="cond-main">
+  <div class="wrap">
+    <div class="cond-hero">
+      <div>
+        <p class="kicker">Conditions now · Live community evidence</p>
+        <h1 class="display">Where is it <span class="hl">going off</span> right now?</h1>
+        <p class="sub">Forecasts predict. People on the beach confirm. Reports expire as they age, locations are verified, and every post leads somewhere you can actually book.</p>
+      </div>
+      <button class="btn orange" id="openPost">📸 Post a report, 20 seconds</button>
+    </div>
+
+    <div class="cond-filters">
+      <button class="wiz-chip" data-filter="mysports">My sports</button>
+      <button class="wiz-chip on" data-filter="anywhere">Anywhere</button>
+      <button class="wiz-chip" data-filter="trending">Trending</button>
+      <button class="wiz-chip" data-filter="best">Best conditions</button>
+      <button class="wiz-chip" data-filter="cheapest">Cheapest trips</button>
+      <button class="wiz-chip" data-filter="europe">Europe</button>
+      <button class="wiz-chip" data-filter="northafrica">North Africa</button>
+    </div>
+
+    <div class="feed" id="feed"></div>
+
+    <section class="topworld" id="top">
+      <div class="tw-head">
+        <div>
+          <p class="kicker">The flagship page</p>
+          <h2 class="display">Top of the <span class="hl">world</span></h2>
+          <p class="sub">The best conditions happening anywhere on the platform, ranked right now.</p>
+        </div>
+        <div class="tw-tabs">
+          <button class="wiz-chip on" data-tw="overall">Top overall</button>
+          <button class="wiz-chip" data-tw="forme">Top for me</button>
+          <button class="wiz-chip" data-tw="under500">Under £500</button>
+          <button class="wiz-chip" data-tw="within3">Within 3 hours</button>
+        </div>
+      </div>
+      <div id="twList"></div>
+    </section>
+  </div>
+</main>
+
+<!-- post a report -->
+<div class="modal-wrap" id="postModal" style="display:none;">
+  <div class="modal modal-post">
+    <div class="post-top">
+      <h3 class="display">Post a report</h3>
+      <span class="post-clock" id="postClock">0s</span>
+    </div>
+    <p class="pref-label">Where are you?</p>
+    <input type="text" id="postWhere" value="Dakhla" class="post-where">
+    <p class="pref-label">What are you doing?</p>
+    <div class="wiz-gear">
+      <button class="wiz-chip on" data-postsport="kite">🪁 Kite</button>
+      <button class="wiz-chip" data-postsport="surf">🏄 Surf</button>
+      <button class="wiz-chip" data-postsport="wind">🌬️ Windsurf</button>
+      <button class="wiz-chip" data-postsport="ski">⛷️ Ski</button>
+      <button class="wiz-chip" data-postsport="sail">⛵ Sail</button>
+      <button class="wiz-chip" data-postsport="hike">🥾 Hike</button>
+    </div>
+    <div id="postQ"></div>
+    <p class="pref-label">Say it in a sentence (optional)</p>
+    <input type="text" id="postComment" placeholder="Butter flat and firing" class="post-where">
+    <label class="post-photo">📷 Add a photo <input type="file" id="postPhoto" accept="image/*" hidden></label>
+    <div class="res-actions">
+      <button class="btn orange" id="postPublish">Publish</button>
+      <button class="btn ghost" id="postCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- share overlay -->
+<div class="modal-wrap" id="shareModal" style="display:none;">
+  <div class="modal">
+    <h3 class="display">Share the moment</h3>
+    <div id="shareCard"></div>
+    <div class="res-actions share-row">
+      <button class="btn ghost" data-sharebtn="Instagram Stories">Instagram</button>
+      <button class="btn ghost" data-sharebtn="WhatsApp">WhatsApp</button>
+      <button class="btn ghost" data-sharebtn="TikTok">TikTok</button>
+      <button class="btn ghost" data-sharebtn="X">X</button>
+      <button class="btn orange" id="shareClose">Done</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-base">IMD VENTURE AWARD PROTOTYPE · ALL REPORTS, COUNTS AND OPERATORS ARE SIMULATED · REAL ACTIVITY ONLY IN PRODUCTION, NEVER FABRICATED SCARCITY</div>
+</footer>
+
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/social.js"></script>
+</body>
+</html>

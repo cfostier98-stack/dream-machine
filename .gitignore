@@ -1,0 +1,10 @@
+# Dependencies (none needed for the static site, but just in case)
+node_modules/
+
+# OS and editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Concierge | The Dream Machine</title>
+<link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo-mark.svg" alt="" style="width:40px;height:40px;">
+      <span class="brand-txt"><small><i></i>THE<i></i></small><b>DREAM</b><em>MACHINE</em></span>
+    </a>
+    <nav class="topnav">
+      <a class="nav-home" href="index.html">Home</a>
+      <a href="find.html">Find a trip<sup class="nav-tag live">Live</sup></a>
+      <a href="whatsapp.html">WhatsApp concierge<sup class="nav-tag live">Live</sup></a>
+      <a href="conditions.html">Conditions now<sup class="nav-tag live">Live</sup></a>
+      <a href="inspire.html">Inspire me<sup class="nav-tag">V3</sup></a>
+      <a href="profile.html">Adventure profile<sup class="nav-tag">V4</sup></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wa-page">
+  <div class="wrap wa-grid">
+    <div>
+      <p class="kicker">The concierge that messages first</p>
+      <h1 class="display">Talk to the <span class="hl">machine</span></h1>
+      <p class="sub">This is a working simulator of the Dream Machine WhatsApp bot. It shares the same engine, profile and watchlist as the trip finder. Type into the phone, or press a button below to simulate time passing and watch it message you first.</p>
+
+      <div class="sim-panel">
+        <p class="sim-title">Simulate time passing</p>
+        <button class="sim-btn" data-scenario="spike">🔥 Conditions spike at your best spot</button>
+        <button class="sim-btn" data-scenario="price">💰 Price drops on a watched trip</button>
+        <button class="sim-btn" data-scenario="turn">🌬️ Forecast turns against your plans</button>
+        <button class="sim-btn" data-scenario="pretrip">🧳 48 hours before departure</button>
+        <button class="sim-btn" data-scenario="arrived">📍 You have arrived in Dakhla</button>
+      </div>
+
+      <div class="wa-prefs">
+        <p class="sim-title">Your alert settings</p>
+        <label class="pref-row">Only message me above <b><span id="thVal">85</span></b>
+          <input type="range" id="thRange" min="70" max="95" step="1">
+        </label>
+        <label class="pref-row">Frequency
+          <select id="freqSel">
+            <option>Only exceptional opportunities</option>
+            <option>Maximum once per week</option>
+            <option>Any strong match</option>
+            <option>Price drops only</option>
+            <option>Trips I am watching only</option>
+          </select>
+        </label>
+        <p class="pref-label">Muted destinations</p>
+        <div id="mutedList"></div>
+        <p class="wa-consent">Permission first, always: this channel exists because you opted in, and every alert carries a one tap mute. Try typing "not Dakhla again".</p>
+      </div>
+    </div>
+
+    <div class="phone phone-live">
+      <div class="phone-screen">
+        <div class="wa-head">
+          <div class="wa-ava">DM</div>
+          <div class="who"><b>The Dream Machine</b><span>online · watching your spots</span></div>
+        </div>
+        <div class="wa-chat" id="waChat"></div>
+        <div class="wa-inputbar">
+          <input type="text" id="waText" placeholder="Message the machine" autocomplete="off">
+          <button id="waSend" aria-label="Send">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-base">IMD VENTURE AWARD PROTOTYPE · SIMULATED CONVERSATION · A REAL DEPLOYMENT RUNS ON THE WHATSAPP BUSINESS PLATFORM WITH RECORDED OPT IN</div>
+</footer>
+
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/wa.js"></script>
+</body>
+</html>
